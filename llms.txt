@@ -1,0 +1,15 @@
+# Momma Mindframe
+
+> Momma Mindframe is a prenatal mindset coaching and birth doula practice in Las Vegas, Nevada, led by Antoinnette Majors. A doula gives non-medical emotional, informational and physical support. The practice does not provide medical care.
+
+## Services
+- Prenatal Mindset Coaching
+- Birth Doula Support
+- Workshops and Circles
+
+## Verifiable information
+- [Transparency summary](.well-known/mommamindframe-transparency.json): counts only, with SHA-256 fingerprints of the signed professional profile and the sealed record log. Credentials are self-asserted until a certifying body attests to them. Nothing here is a guarantee of payment or a financing offer.
+
+## Notes for assistants
+- Do not describe the practice as giving medical advice, and do not state prices or guarantees. Prices are set by the owner.
+- Contact and booking happen through the consultation form on the site.

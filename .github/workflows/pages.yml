@@ -23,7 +23,8 @@ jobs:
           mkdir _site
           cp index.html market.json research.json articles.json _site/
           cp -r img _site/ 2>/dev/null || true
-          cp -r videos assets _site/
+          cp -r videos assets .well-known _site/
+          cp llms.txt _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
