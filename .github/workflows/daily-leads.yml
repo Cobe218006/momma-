@@ -1,0 +1,34 @@
+name: Daily partner leads
+on:
+  schedule:
+    - cron: '43 12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  leads:
+    # Lead data is only written when the repository is private.
+    if: ${{ github.event.repository.private == true }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/find-partners.mjs
+      - name: Commit, open an issue, and post to webhook
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEAD_WEBHOOK: ${{ secrets.LEAD_WEBHOOK }}
+        run: |
+          F=$(ls leads/new-*.csv 2>/dev/null | sort | tail -1)
+          if [ -n "$(git status --porcelain leads)" ] && [ -n "$F" ]; then
+            git config user.name "leads-bot"; git config user.email "noreply@github.com"
+            git add leads && git commit -m "Daily partner leads" && git push
+            { echo "New partner leads are in \`$F\`. Open the file, copy all of it, and paste it into Lead Bank > Import CSV in the app. Duplicates are skipped."; echo; echo '```csv'; cat "$F"; echo '```'; } > /tmp/body.md
+            gh issue create --title "Daily partner leads $(date -u +%F)" --body-file /tmp/body.md
+            if [ -n "$LEAD_WEBHOOK" ]; then
+              tail -n +2 "$F" | while IFS= read -r line; do curl -s -X POST -H 'Content-Type: text/plain' --data "$line" "$LEAD_WEBHOOK" >/dev/null; done
+            fi
+          fi

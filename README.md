@@ -33,3 +33,7 @@ No fetal heartbeat or vital-sign monitoring, and no claim the app can medically 
 
 ## Photos
 Client photos are not in this public repo. Add an img/ folder (antoinnette-table.jpg, doula-shirt.jpg, yoga-outdoors.jpg, reflection-beach.jpg) only after the repo is private.
+
+## Daily automation
+- `research.yml` runs every morning, pulls new birth, postpartum and maternal-health papers from PubMed, writes `research.json`, and redeploys the site. The app reads that file for the Research Journal, the Learning Studio and the AI-readable markup.
+- `daily-leads.yml` runs every morning and lists up to 25 new local referral partners from the public CMS NPI Registry. It only runs while this repository is **private**. It saves `leads/new-DATE.csv` and opens an issue with the list. Paste it into Lead Bank > Import CSV. Set an optional `LEAD_WEBHOOK` secret to also post each row to HoneyBook or Zapier.
