@@ -6,3 +6,7 @@ leads-batch-*.csv
 leads-seed*
 *.lead.csv
 tools/social-videos/out/
+tools/social-videos/media/*.jpg
+tools/social-videos/media/*.jpeg
+tools/social-videos/media/*.png
+tools/social-videos/media/*.webp

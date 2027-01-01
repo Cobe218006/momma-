@@ -8,6 +8,12 @@ Makes short vertical videos (1080 x 1920) about Antoinnette's services and the a
 3. When it finishes, open the run and download the **social-videos** file at the bottom. Unzip it.
 4. You get, for each topic: `name.mp4` (about 19 seconds), `name.txt` (caption and hashtags), and one `posting-queue.csv` that suggests a day and platform for every video.
 
+## Contact details and pictures on every slide
+- **Top:** the original logo. **Bottom:** the call to action, phone, email and web link.
+- Put Antoinnette's real phone, email and website link under `contact` in `topics.json`. Any you leave blank are left out. Nothing is made up.
+- **Pictures:** put photos you own and have permission to share in the `media` folder. They go inside the slides. Do not use photos of clients.
+- The `media` photos stay out of the public GitHub repository on purpose (they are ignored by git), so the weekly GitHub run makes videos without pictures. To get pictures on GitHub runs, make the repository private first, or run the maker on your Mac, where the photos are already in the folder.
+
 ## Make them on a Mac (Intel or Apple silicon)
 1. Download the repo as a zip from GitHub (Code, then Download ZIP) and unzip it.
 2. In the folder `tools/social-videos`, double-click **install-mac.command**. If your Mac says it cannot open it, right-click the file, choose **Open**, then **Open** again.

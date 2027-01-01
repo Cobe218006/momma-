@@ -1,5 +1,5 @@
 {
-  "handle_note": "Edit the text below, then run the workflow. Keep it non-medical. No discounts, prices, reviews or outcome promises.",
+  "handle_note": "Add Antoinnette's real phone, email and website link under 'contact'. They print at the bottom of every slide. Leave one blank to leave it out. Keep the text non-medical. No discounts, prices, reviews or outcome promises.",
   "cta": "Fill out the contact form. Link in bio.",
   "disclaimer": "Support is non-medical. Not medical advice.",
   "posts": [
@@ -317,5 +317,11 @@
         "community"
       ]
     }
-  ]
+  ],
+  "cta_title": "Fill out the contact form",
+  "contact": {
+    "phone": "",
+    "email": "",
+    "link": ""
+  }
 }
