@@ -1,0 +1,28 @@
+name: Export leads to CSV
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 15 * * 1'
+permissions:
+  issues: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const COLS = ['Contact Name','Business','Category','Phone','Email','Website','City','Market','Fit Type','Why It Fits / Notes','Source'];
+            const cell = (v) => { v = String(v == null ? '' : v); if (/^([=@\t\r]|[+\-](?![\d\s().\-]))/.test(v)) v = "'" + v; return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+            const parse = (body) => { const o = {}; String(body || '').split(/^### /m).slice(1).forEach((s) => { const i = s.indexOf('\n'); const v = s.slice(i).trim(); o[s.slice(0, i).trim()] = v === '_No response_' ? '' : v.replace(/\u200b/g, ''); }); return o; };
+            const all = await github.paginate(github.rest.issues.listForRepo, { ...context.repo, labels: 'lead', state: 'open', per_page: 100 });
+            const rows = all.filter((i) => !i.pull_request && !i.labels.some((l) => l.name === 'test' || l.name === 'possible-duplicate')).map((i) => parse(i.body));
+            const csv = [COLS.map(cell).join(',')].concat(rows.map((r) => COLS.map((c) => cell(r[c])).join(','))).join('\r\n') + '\r\n';
+            fs.mkdirSync('out', { recursive: true }); fs.writeFileSync('out/leads-honeybook.csv', csv);
+            core.info('Rows exported: ' + rows.length);
+      - uses: actions/upload-artifact@v4
+        with:
+          name: leads-csv
+          path: out/leads-honeybook.csv
+          retention-days: 3

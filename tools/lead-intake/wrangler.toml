@@ -1,0 +1,10 @@
+name = "momma-lead-intake"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+# The address where the app is hosted, no trailing slash. Leads are refused from any other site.
+ALLOWED_ORIGIN = "https://YOUR-SITE-ADDRESS"
+# Your PRIVATE leads repository, as owner/name.
+GH_REPO = "YOUR-USER/momma-leads"
+# Secret (set with: npx wrangler secret put GH_TOKEN). Never write it in this file.

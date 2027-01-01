@@ -1,0 +1,35 @@
+name: New lead
+description: Add a lead by hand. Business and community leads, or a family who asked to be contacted.
+title: "Lead: "
+labels: ["lead", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not type medical details, due dates or pregnancy information here. Only add people who asked to be contacted or businesses."
+  - type: input
+    id: name
+    attributes: { label: Contact Name }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Business }
+  - type: dropdown
+    attributes:
+      label: Category
+      options: ["Expecting parent", "Doula applicant", "Doula", "Midwife", "Birth center", "Lactation consultant", "Prenatal educator", "Childbirth class", "Community organization", "Other"]
+    validations: { required: true }
+  - type: input
+    attributes: { label: Phone }
+  - type: input
+    attributes: { label: Email }
+  - type: input
+    attributes: { label: Website }
+  - type: input
+    attributes: { label: City }
+  - type: input
+    attributes: { label: Market, value: Las Vegas }
+  - type: input
+    attributes: { label: Fit Type }
+  - type: textarea
+    attributes: { label: Why It Fits / Notes, description: "Business information only. Include: Consent to contact: YYYY-MM-DD if they agreed." }
+  - type: input
+    attributes: { label: Source, description: "Where this lead came from" }

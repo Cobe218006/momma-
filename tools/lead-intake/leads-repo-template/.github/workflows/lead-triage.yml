@@ -1,0 +1,27 @@
+name: Lead triage
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+jobs:
+  triage:
+    if: contains(github.event.issue.labels.*.name, 'lead')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const parse = (body) => {
+              const o = {}; String(body || '').split(/^### /m).slice(1).forEach((s) => {
+                const i = s.indexOf('\n'); const k = s.slice(0, i).trim(); const v = s.slice(i).trim();
+                o[k] = v === '_No response_' ? '' : v; });
+              return o; };
+            const key = (o) => ({ e: (o['Email'] || '').toLowerCase().trim(), p: (o['Phone'] || '').replace(/\D/g, '').slice(-10) });
+            const me = context.payload.issue, k = key(parse(me.body));
+            if (!k.e && k.p.length < 10) return;
+            const all = await github.paginate(github.rest.issues.listForRepo, { ...context.repo, labels: 'lead', state: 'all', per_page: 100 });
+            const dup = all.filter((i) => i.number !== me.number && !i.pull_request).filter((i) => { const o = key(parse(i.body)); return (k.e && o.e === k.e) || (k.p.length === 10 && o.p === k.p); });
+            if (!dup.length) return;
+            await github.rest.issues.addLabels({ ...context.repo, issue_number: me.number, labels: ['possible-duplicate'] });
+            await github.rest.issues.createComment({ ...context.repo, issue_number: me.number, body: 'Possible duplicate of ' + dup.map((i) => '#' + i.number).join(', ') + '. Review and close one. Nothing was deleted.' });
