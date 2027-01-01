@@ -21,9 +21,8 @@ jobs:
       - name: Stage site
         run: |
           mkdir _site
-          cp index.html market.json research.json _site/
-          cp -r img _site/ 2>/dev/null || true
-          cp -r assets _site/
+          cp index.html market.json research.json articles.json _site/
+          cp -r img _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

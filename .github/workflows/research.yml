@@ -15,12 +15,13 @@ jobs:
         with:
           node-version: 20
       - run: node tools/update-research.mjs
+      - run: node tools/update-feeds.mjs
       - name: Commit and redeploy
         run: |
-          if [ -n "$(git status --porcelain research.json)" ]; then
+          if [ -n "$(git status --porcelain research.json articles.json)" ]; then
             git config user.name "research-bot"
             git config user.email "noreply@github.com"
-            git add research.json
+            git add research.json articles.json
             git commit -m "Daily research feed update"
             git push
             gh workflow run pages.yml
