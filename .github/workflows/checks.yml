@@ -1,0 +1,26 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Script syntax check
+        run: |
+          node -e "const s=require('fs').readFileSync('index.html','utf8');const m=s.match(/<script>([\s\S]*)<\/script>/);new Function(m[1]);console.log('ok')"
+      - name: Validate market.json
+        run: |
+          node -e "const a=JSON.parse(require('fs').readFileSync('market.json','utf8'));if(!Array.isArray(a))throw 1;for(const m of a){const t=JSON.stringify(m);if(!m.title||!m.body||String(m.body).length>300)throw new Error('bad listing');if(/@|\\d{3}[-. )]*\\d{3}[-. ]*\\d{4}/.test(t))throw new Error('contact details not allowed')}console.log('market ok')"
+      - name: Block lead data in the repo
+        run: |
+          if git ls-files | grep -E '^leads-batch|^leads-seed|\.lead\.csv$'; then echo 'Lead CSVs must not be committed'; exit 1; fi
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

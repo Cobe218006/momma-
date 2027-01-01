@@ -1,0 +1,756 @@
+<title>Momma Mindframe Connected</title>
+<meta name="claude:search" content="Interactive prototype of a maternal wellness and family connection platform for a prenatal mindset coach and birth doula. Browse services and book, record voice messages for baby, follow a pregnancy journey, invite a support circle, practice birth conversations, journal, and chat with a scripted companion. Includes a partner inquiry form, a team-only lead bank with CSV export, and a reviews and trust section. Teal, sand, brown and sage palette. Similar to a doula website combined with a pregnancy app.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"#momma-mindframe","name":"Momma Mindframe","description":"Prenatal mindset coaching, birth doula support, and workshops and circles for expecting families, led by Antoinnette Majors.","founder":{"@type":"Person","name":"Antoinnette Majors","jobTitle":"Prenatal Mindset Coach and Birth Doula"},"areaServed":{"@type":"City","name":"Las Vegas, NV"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Prenatal Mindset Coaching"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Birth Doula Support"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Workshops and Circles"}}]}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a birth doula do?","acceptedAnswer":{"@type":"Answer","text":"A birth doula is a trained, non-medical support person who gives continuous emotional, physical and informational support before, during and just after birth. A midwife or doctor provides medical care, and the two roles work side by side."}},{"@type":"Question","name":"How can I talk with my provider about birth decisions?","acceptedAnswer":{"@type":"Answer","text":"Ask five questions, known as BRAIN: What are the benefits? What are the risks? What are the alternatives? What does my intuition tell me? What if we do nothing, or wait?"}}]}]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout concept: app shell with a sticky brand bar and scrolling section nav; teal bands for emphasis, sand paper for working surfaces, sage for secondary fills. Palette is brand-locked to four colors; every other tone is mixed from them. */
+:root{
+  --teal:#345D65; --sand:#D6BCAF; --brown:#53362B; --sage:#9DB4B6; --white:#fff;
+  --paper:color-mix(in srgb,var(--sand) 20%,var(--white));
+  --paper2:color-mix(in srgb,var(--sand) 40%,var(--white));
+  --line:color-mix(in srgb,var(--sand) 70%,var(--white));
+  --sagetint:color-mix(in srgb,var(--sage) 30%,var(--white));
+  --tealdeep:color-mix(in srgb,var(--teal) 85%,var(--brown));
+  --muted:color-mix(in srgb,var(--brown) 72%,var(--paper));
+  --font-display:'Bricolage Grotesque',system-ui,sans-serif;
+  --font-body:'Figtree',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{overflow-x:hidden;background:var(--paper);color:var(--brown);font-family:var(--font-body);font-size:16px;line-height:1.55;padding-block:0;padding-left:0;padding-right:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:30}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,6vw,3.4rem)} h2{font-size:clamp(1.5rem,4vw,2.1rem)} h3{font-size:1.15rem}
+p{margin:0}
+a{color:var(--teal)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.logo-slot{display:flex;flex-direction:column;border:1.5px dashed var(--sage);border-radius:8px;padding:4px 12px;min-width:0}
+.logo-slot b{font-family:var(--font-display);font-size:1.1rem;color:var(--teal);line-height:1.1}
+.logo-slot small{font-size:.68rem;color:var(--muted);letter-spacing:.04em}
+.bar .sp{flex:1}
+.nav{display:flex;gap:6px;overflow-x:auto;padding-block:0 10px;scrollbar-width:thin}
+.nav a{flex:none;text-decoration:none;font-size:.88rem;font-weight:600;padding:6px 12px;border-radius:99px;color:var(--brown);background:var(--paper2)}
+.nav a.on{background:var(--teal);color:var(--paper)}
+.nav:not(.sub){display:grid;grid-template-columns:repeat(6,auto);justify-content:start;overflow:visible}@media(max-width:600px){.nav:not(.sub){grid-template-columns:repeat(6,1fr);gap:4px}.nav:not(.sub) a{padding:7px 2px;font-size:.76rem;text-align:center}}
+.nav.sub{padding-block:0 10px;margin-top:-2px}.nav.sub:empty{display:none}.nav.sub a{font-size:.82rem;font-weight:500;background:transparent;box-shadow:inset 0 0 0 1.5px var(--sage)}.nav.sub a.on{background:var(--sage);color:var(--brown);box-shadow:none}
+@media(min-width:960px){.nav{flex-wrap:wrap;overflow:visible}}
+main{padding-block:28px 56px;display:flex;flex-direction:column;gap:28px;min-width:0}
+.band{background:var(--teal);color:var(--paper)}
+.band a{color:var(--paper)}
+.hero{display:grid;gap:18px;padding-block:44px}
+.hero p.lead{max-width:56ch;font-size:1.1rem;color:color-mix(in srgb,var(--paper) 92%,var(--teal))}
+.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sage)}
+.band .eyebrow{color:var(--sand)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:var(--teal);color:var(--paper);text-decoration:none;display:inline-block}
+.btn.alt{background:var(--sand);color:var(--brown)}
+.btn.ghost{background:transparent;color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal)}
+.band .btn.ghost{color:var(--paper);box-shadow:inset 0 0 0 1.5px var(--sand)}
+.btn:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card.sand{background:var(--paper2);border-color:var(--paper2)}
+.card.sage{background:var(--sagetint);border-color:var(--sagetint)}
+.card.teal{background:var(--teal);color:var(--paper);border-color:var(--teal)}
+a.card{text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--teal)}
+.muted{color:var(--muted);font-size:.92rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--sagetint);color:var(--brown);align-self:flex-start}
+.tag.ex{background:var(--paper2)}
+.tag.dark{background:var(--brown);color:var(--paper)}
+.sec-head{display:flex;flex-direction:column;gap:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-size:.88rem;font-weight:500;border:1.5px solid var(--sage);background:var(--white);color:var(--brown);border-radius:99px;padding:5px 13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--paper)}
+label{font-size:.85rem;font-weight:600;display:flex;flex-direction:column;gap:4px}
+input,select,textarea{font:inherit;color:var(--brown);background:var(--white);border:1.5px solid var(--sage);border-radius:9px;padding:8px 10px;width:100%;min-width:0}
+textarea{min-height:90px;resize:vertical}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.form .full{grid-column:1/-1}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row.sb{justify-content:space-between}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.list li{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 12px;background:var(--paper);border-radius:10px;min-width:0}
+.list li>span{min-width:0;overflow-wrap:anywhere}
+.av{width:34px;height:34px;border-radius:50%;background:var(--sage);color:var(--brown);display:inline-grid;place-items:center;font-weight:700;font-size:.8rem;flex:none}
+.quote{font-family:var(--font-display);font-size:clamp(1.4rem,4.5vw,2.2rem);line-height:1.2;font-weight:500;max-width:30ch}
+.split{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+.ph{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ph img{width:100%;display:block;border-radius:14px;object-fit:cover}
+.ph.wide img{max-height:300px}
+.ph figcaption{font-size:.85rem;color:var(--muted);letter-spacing:.04em}
+img.portrait{object-fit:cover;object-position:top}
+.portrait{aspect-ratio:4/5;max-width:100%;border-radius:16px;background:var(--sage);display:grid;place-items:center;text-align:center;padding:16px;color:var(--brown);font-size:.9rem}
+.portrait b{font-family:var(--font-display);font-size:3.4rem;display:block;color:var(--teal)}
+.breath{width:min(70vw,230px);aspect-ratio:1;border-radius:50%;background:var(--sage);margin:12px auto;display:grid;place-items:center;font-family:var(--font-display);font-size:1.3rem;color:var(--brown);transform:scale(.62);transition:transform 4s ease-in-out}
+.breath.in{transform:scale(1);transition-duration:4s}
+.breath.out{transform:scale(.62);transition-duration:6s}
+@media(prefers-reduced-motion:reduce){.breath{transition:none!important}}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding:4px}
+.msg{padding:10px 14px;border-radius:14px;max-width:88%;white-space:pre-line;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--teal);color:var(--paper)}
+.msg.ai{align-self:flex-start;background:var(--paper2)}
+.msg.urgent{background:var(--brown);color:var(--paper)}
+.notice{border-left:5px solid var(--teal);background:var(--sagetint);padding:12px 14px;border-radius:0 10px 10px 0;font-size:.92rem}
+.notice.warn{border-color:var(--brown);background:var(--paper2)}
+.lock{opacity:.9;border-style:dashed}
+.scroller{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--line)}
+.opt{text-align:left;font:inherit;background:var(--white);border:1.5px solid var(--sage);border-radius:10px;padding:10px 14px;cursor:pointer;color:var(--brown)}
+.opt.good{border-color:var(--teal);background:var(--sagetint)}
+.opt.bad{border-color:var(--brown);background:var(--paper2)}
+footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:.82rem;color:var(--muted)}
+.steps{counter-reset:s;display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:12px}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);color:var(--paper);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.badge{display:flex;gap:10px;align-items:center;border:1.5px dashed var(--sage);border-radius:10px;padding:10px 14px;flex-wrap:wrap}
+.badge code{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+details>summary{cursor:pointer}
+table.wide{min-width:1100px}
+th{white-space:nowrap}
+td{vertical-align:top}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <div class="logo-slot" title="Original Momma Mindframe logo goes in this slot"><b>Momma Mindframe</b><small>CONNECTED · logo file to be placed here</small></div>
+      <span class="sp"></span>
+      <a class="btn alt" href="#book">Book a consultation</a>
+    </div>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+    <nav class="nav sub" id="subnav" aria-label="Pages in this section"></nav>
+  </div>
+</header>
+<div class="wrap"><main id="main"></main>
+<footer><span id="ft-contact" style="display:block;margin-bottom:6px"></span>Momma Mindframe Connected is an educational and bonding platform. It is not a medical device, does not diagnose, and does not monitor or communicate with the baby. For medical concerns, contact your care provider. In an emergency, call 911.<br>Prototype build. Names, times and entries marked Example are sample data.</footer></div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var esc=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var fmtD=function(d){return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})};
+var QUOTE='When you trust yourself, you create the birth that’s right for you.';
+var GROUPS=[['Home',['home','doula']],['Services',['book','partner']],['Pregnancy',['journey','journal','yoga','sim','baby','companion']],['Family',['rooms','circle','command']],['Growth',['trust','market','passport','growth','blog']],['Team',['leads','setup','roadmap']]];
+var NAV=[['home','Home'],['doula','Meet Your Doula'],['book','Services & Booking'],['partner','Partner With Us'],['rooms','Family Rooms'],['baby','Baby Voice Legacy'],['yoga','Yoga Studio'],['journey','My Journey'],['circle','Support Network'],['command','Birth Command Center'],['sim','Birth Simulator'],['journal','Wellness Journal'],['companion','AI Companion'],['trust','Reviews & Trust'],['growth','Growth Studio'],['blog','Research Journal'],['market','Lead Market'],['passport','Professional Passport'],['setup','Owner Setup'],['leads','Lead Bank'],['roadmap','Build Plan']];
+var MS=['First trimester','Second trimester','Third trimester','Birth day','First weeks','First year'];
+var SERVICES=[
+ {id:'coach',n:'Prenatal Mindset Coaching',d:'One-to-one sessions that build confidence, clarify what you want from birth, and prepare you and your partner to speak up for it.',f:['Mindset and confidence work','Birth preference planning','Partner included on request']},
+ {id:'doula',n:'Birth Doula Support',d:'Continuous, non-medical emotional, physical and informational support before, during and just after birth.',f:['Prenatal visits','Support through labor and birth','Early postpartum check-in']},
+ {id:'circle',n:'Workshops & Circles',d:'Group classes and circles for expecting parents and their families, held live in a Family Connection Room.',f:['Live group sessions','Family welcome','Recordings for members']}];
+var S={
+ book:{svc:'coach',slot:null,done:null},
+ baby:{f:'All',entries:[
+  {m:'First trimester',type:'Hope',title:'What I hope for you',by:'Mom',dur:72},
+  {m:'Second trimester',type:'Affirmation',title:'You are already loved',by:'Mom',dur:34},
+  {m:'Third trimester',type:'Letter',title:'A note from your partner',by:'Partner',dur:51}],
+  pending:[{m:'Third trimester',type:'Letter',title:'Welcome, little one',by:'Grandma Lorraine',dur:48}],rec:null},
+ week:20,appts:[],moments:[{w:12,t:'Told my sister our news.'}],
+ prefs:['Dim lights and a quiet room','Partner stays close for breathing cues','Explain options before any change of plan'],
+ pp:[{t:'Choose who helps during week one',d:false},{t:'Plan meals for the first seven days',d:false},{t:'Save postpartum support contacts',d:false},{t:'Book a postpartum check-in with Antoinnette',d:false}],
+ members:[{n:'Marcus',r:'Partner'},{n:'Grandma Lorraine',r:'Grandparent'},{n:'Jaylen',r:'Sibling'},{n:'Tasha',r:'Trusted friend'}],
+ updates:[{t:'We have a prenatal class this week. Thank you for being in our corner.',to:['Partner','Grandparent','Sibling','Trusted friend']}],
+ contacts:[{n:'Antoinnette Majors',r:'Doula',p:'Added after booking'}],
+ resp:[{t:'Drive to the hospital',w:'Marcus'},{t:'Care for older sibling',w:'Grandma Lorraine'},{t:'Send updates to the circle',w:'Tasha'}],
+ bag:[['ID and insurance card',0],['Copy of birth preferences',0],['Phone and charger',0],['Comfortable clothes and toiletries',0],['Snacks and water bottle',0],['Baby outfit and car seat',0]],
+ meals:[1,2,3,4,5,6,7].map(function(i){return {d:'Day '+i+' after birth',w:null}}),
+ as:'Mom',
+ sim:{sc:null,step:0,pick:null,good:0},
+ jr:{mood:null,entries:[]},
+ chat:[{r:'ai',t:'Hello, I am the Momma Mindframe companion. I can explain Antoinnette’s services, help you prepare questions for your care provider, and point you to her for human support. I cannot diagnose or give medical advice.'}],
+ goals:[],remember:false,pq:[]
+};
+var VIS={Mom:['prefs','contacts','appts','resp','bag','meals'],Partner:['prefs','contacts','appts','resp','bag','meals'],Grandparent:['resp','meals'],'Trusted friend':['meals']};
+var ROLEPERM={Partner:'Updates, birth preferences, contacts, appointments, bag, meals',Grandparent:'Updates, responsibilities, meal calendar',Sibling:'Family-friendly updates',  'Trusted friend':'Updates and meal calendar'};
+var timers={};
+function stopTimers(){Object.keys(timers).forEach(function(k){clearInterval(timers[k]);delete timers[k]});S.baby.rec=null}
+function sec(h,p){return '<div class="sec-head"><h2>'+h+'</h2>'+(p?'<p class="muted">'+p+'</p>':'')+'</div>'}
+function dur(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function ini(n){return n.split(' ').map(function(x){return x[0]}).join('').slice(0,2).toUpperCase()}
+
+var V={};
+V.home=function(){
+ var exps=[['rooms','Family Connection Rooms','Live video for you, your partner, family and Antoinnette.'],['baby','Talk to Baby','A voice journal and private collection for your child.'],['yoga','Prenatal Yoga Studio','Live and recorded sessions, breathing and guided relaxation.'],['journey','My Pregnancy Journey','Timeline, milestones, appointments and postpartum planning.'],['circle','Family Support Network','Invite your circle, set roles, coordinate meals and help.'],['companion','AI Companion','Educational answers and questions to bring to your provider.']];
+ var sig=[['baby','Baby Voice Legacy','Lead feature'],['command','Family Birth Command Center',''],['companion','Pregnancy Journey Companion',''],['sim','Birth Preparation Simulator',''],['journal','Maternal Wellness Journal','']];
+ return '<div class="band" style="margin:-28px calc(50% - 50vw) 0"><div class="wrap hero"><span class="eyebrow">Prenatal mindset coaching and birth doula support</span><h1>Your whole circle, with you from first trimester to first year.</h1><p class="lead">Private, high-touch prenatal mindset coaching and birth doula support for you and the people closest to you, in one account that carries you through every stage.</p><div class="btns"><a class="btn alt" href="#book">Book a private consultation</a><a class="btn ghost" href="#partner">Partner with Antoinnette</a></div></div></div>'+
+ '<section class="split"><a class="card teal" href="#book"><span class="eyebrow" style="color:var(--sand)">Expecting</span><h3>Book a private consultation</h3><p>Meet Antoinnette, share what you want from your birth, and design the support around you and your circle.</p></a><a class="card sand" href="#partner"><span class="eyebrow" style="color:var(--teal)">Referring or collaborating</span><h3>Partner with Antoinnette</h3><p>For OB/GYN practices, clinics, nurse-midwives and premium partners. Open to partners in Las Vegas, Phoenix, Utah and California.</p></a></section>'+
+ '<section>'+sec('Six ways to connect','Each one works for you and for the people you choose to bring in.')+'<div class="grid" style="margin-top:14px">'+exps.map(function(e,i){return '<a class="card" href="#'+e[0]+'"><span class="tag">Experience '+(i+1)+'</span><h3>'+e[1]+'</h3><p class="muted">'+e[2]+'</p></a>'}).join('')+'</div></section>'+
+ '<section>'+sec('Signature features')+'<div class="chips" style="margin-top:12px">'+sig.map(function(s){return '<a class="chip" style="text-decoration:none" href="#'+s[0]+'">'+s[1]+(s[2]?' · '+s[2]:'')+'</a>'}).join('')+'</div></section>'+
+ '<section class="split"><div class="card sand"><h3>One account, every stage</h3><p>Discover Antoinnette, book services, join a prenatal class, invite family, record messages for the baby, then continue into postpartum support without starting over.</p></div><div class="card sage"><h3>What this is not</h3><p>It does not monitor the baby, read vital signs, or claim to communicate with or assess the baby. Baby Voice Legacy is a bonding keepsake.</p></div></section>';
+};
+V.doula=function(){
+ return '<section class="split"><figure class="ph"><img class="portrait" src="img/antoinnette-table.jpg" alt="Antoinnette Majors smiling behind her Momma Mindframe table, with white roses and the Momma Mindframe sign"></figure><div style="display:grid;gap:16px"><span class="eyebrow" style="color:var(--teal)">Meet Your Doula</span><h1>Antoinnette Majors</h1><p class="muted" style="font-size:1.05rem">Prenatal Mindset Coach &amp; Birth Doula</p><p class="quote">“'+QUOTE+'”</p><div class="notice warn">Her story, training and certifications still need Antoinnette’s own words. None are invented here.</div><div class="btns"><a class="btn" href="#book">Work with Antoinnette</a><a class="btn ghost" href="#companion">Ask the companion first</a></div></div></section>'+
+ (S.prof.bio?'<section class="card sand"><h3>In her words</h3>'+esc(S.prof.bio).split(/\n+/).map(function(t){return '<p>'+t+'</p>'}).join('')+(S.prof.creds?'<h3>Credentials</h3><ul class="list">'+esc(S.prof.creds).split(/\n+/).map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>':'')+(S.prof.email?'<p class="muted">Contact: '+esc(S.prof.email)+'</p>':'')+'</section>':'')+
+ '<section class="grid">'+SERVICES.map(function(s){return '<div class="card"><h3>'+s.n+'</h3><p class="muted">'+s.d+'</p></div>'}).join('')+'</section>'+
+ '<section class="split"><figure class="ph"><img src="img/doula-shirt.jpg" alt="Antoinnette in a doula shirt reading Advocate, Supporter, Educator, making peace signs" style="max-height:520px;object-position:top"><figcaption>Advocate · Supporter · Educator</figcaption></figure><div class="card sand"><h3>What a doula does</h3><p>A doula gives non-medical emotional, physical and informational support. She does not perform clinical tasks or replace your doctor or midwife. A 2017 Cochrane review of 27 trials (Bohren and colleagues) found continuous labor support was associated with fewer caesarean births and no identified adverse effects, and reviewers judged support from someone present solely to provide it, such as a doula, to appear beneficial. ACOG Committee Opinion 766 also notes that continuous one-to-one support is associated with improved outcomes. Your own experience will depend on your health, your care team and your circumstances. <a href="#blog">Read the research journal</a>.</p></div></section>';
+};
+V.book=function(){
+ var b=S.book,today=new Date(),slots=[];
+ for(var i=1;i<=7;i++){var d=new Date(today.getFullYear(),today.getMonth(),today.getDate()+i);if(d.getDay()==0||d.getDay()==6)continue;['10:00 AM','1:30 PM','6:00 PM'].forEach(function(t){slots.push(fmtD(d)+' · '+t)})}
+ slots=slots.slice(0,9);
+ return sec('Private consultation','Choose the support you want, request a time, and tell us about the birth you are envisioning.')+
+ '<div class="grid">'+SERVICES.map(function(s){var on=b.svc===s.id;return '<button class="card opt'+(on?' good':'')+'" data-a="svc" data-v="'+s.id+'" aria-pressed="'+on+'"><h3>'+s.n+'</h3><span class="muted">'+s.d+'</span><span class="muted">'+s.f.join(' · ')+'</span></button>'}).join('')+'</div>'+
+ '<div class="card"><h3>Preferred time <span class="tag ex">Example availability</span></h3><div class="chips">'+slots.map(function(t){return '<button class="chip" data-a="slot" data-v="'+esc(t)+'" aria-pressed="'+(b.slot===t)+'">'+t+'</button>'}).join('')+'</div>'+
+ '<form class="form" data-f="book">'+
+ '<label>Your name<input id="bk-name" required autocomplete="name"></label>'+
+ '<label>Email<input id="bk-mail" type="email" required autocomplete="email"></label>'+
+ '<label>Phone<input id="bk-phone" type="tel" autocomplete="tel"></label>'+
+ '<label>City<input id="bk-city" autocomplete="address-level2"></label>'+
+ '<label>Your area<select id="bk-mkt">'+MARKETS.map(function(m){return '<option>'+m+'</option>'}).join('')+'</select></label>'+
+ '<label>Estimated due month<input id="bk-due" type="month"></label>'+
+ '<label class="full">Investment range you are planning for birth support (optional)<select id="bk-inv-r">'+INVEST.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select></label>'+
+ '<label class="full">Invite your partner or family (names, optional)<input id="bk-inv" placeholder="Marcus, Grandma Lorraine"></label>'+
+ '<label class="full">What would make this birth feel right for you?<textarea id="bk-notes"></textarea></label>'+
+ '<label class="full" style="flex-direction:row;gap:8px;align-items:flex-start;font-weight:500"><input id="bk-ok" type="checkbox" required style="width:auto;margin-top:4px">I agree to be contacted about this request.</label>'+
+ '<div class="full row"><button class="btn" type="submit">Request consultation</button><span class="muted">Please leave medical details out of this form. Pricing and availability are set by Antoinnette.</span></div></form>'+doneCard('mom')+'</div>';
+};
+V.rooms=function(){
+ var ss=[['Private consultation with Antoinnette','Meet, ask questions, see if it is a fit','1:1',['You','Antoinnette']],['Prenatal class: Breath and birth preferences','Group class for parents and family','Group',['You','Marcus','Tasha','+9']],['Partner preparation meeting','Practice support skills together','Small group',['You','Marcus','Antoinnette']]];
+ return sec('Family Connection Rooms','Live video for mom, partner, family and Antoinnette.')+
+ '<div class="grid">'+ss.map(function(s){return '<div class="card"><span class="tag ex">Example session</span><h3>'+s[0]+'</h3><p class="muted">'+s[1]+'</p><div class="row">'+s[3].map(function(n){return '<span class="av" title="'+esc(n)+'">'+esc(ini(n))+'</span>'}).join('')+'</div><button class="btn ghost" disabled>Join with Zoom link</button><span class="muted">The link appears here after you book.</span></div>'}).join('')+'</div>'+
+ '<div class="split"><div class="card sand"><h3>How it works now</h3><ol class="steps"><li>You book a session.</li><li>A Zoom link is created for that booking.</li><li>You forward or invite family from your Support Network.</li></ol></div><div class="card sage"><h3>Coming in phase 2</h3><p>Private family rooms that stay open between sessions, so relatives can join without a new link each time. The video provider can be swapped without changing the rest of the app.</p></div></div>';
+};
+V.baby=function(){
+ var b=S.baby,fl=['All'].concat(MS),es=b.entries.filter(function(e){return b.f==='All'||e.m===b.f});
+ return sec('Baby Voice Legacy','A private family audio library, organized by milestone, that becomes a keepsake for your child.')+
+ '<div class="notice">A bonding keepsake. It is not a medical tool and does not monitor or communicate with your baby.</div>'+
+ '<div class="chips">'+fl.map(function(m){return '<button class="chip" data-a="bf" data-v="'+m+'" aria-pressed="'+(b.f===m)+'">'+m+'</button>'}).join('')+'</div>'+
+ '<div class="grid">'+(es.length?es.map(function(e,i){return '<div class="card"><div class="row"><span class="tag">'+e.type+'</span><span class="tag ex">'+e.m+'</span></div><h3>'+esc(e.title)+'</h3><p class="muted">From '+esc(e.by)+' · '+dur(e.dur)+'</p><button class="btn ghost" data-a="play" data-v="'+i+'">Play</button></div>'}).join(''):'<div class="card sand"><p>No messages for this milestone yet. Record the first one below.</p></div>')+'</div>'+
+ '<div class="card"><h3>Record a message</h3><p class="muted">Prototype: the recording is simulated with a timer. The live build uses your device microphone and asks for permission first.</p>'+
+ '<form class="form" data-f="baby"><label>Milestone<select id="bb-m">'+MS.map(function(m){return '<option>'+m+'</option>'}).join('')+'</select></label><label>Kind<select id="bb-t"><option>Affirmation</option><option>Story</option><option>Hope</option><option>Letter</option></select></label><label class="full">Title<input id="bb-title" required placeholder="What I want you to know"></label>'+
+ '<div class="full row"><button class="btn alt" type="button" data-a="rec" id="bb-rec">'+(b.rec!==null?'Stop and save':'Start recording')+'</button><span id="bb-time" class="muted">'+(b.rec!==null?dur(b.rec):'0:00')+'</span></div></form></div>'+
+ '<div class="card sand"><h3>Family contributions <span class="tag ex">Needs your approval</span></h3><p class="muted">Family can record for the baby only with your permission, and nothing joins the collection until you approve it.</p>'+
+ '<ul class="list">'+(b.pending.length?b.pending.map(function(p,i){return '<li><span><b>'+esc(p.title)+'</b> from '+esc(p.by)+' · '+dur(p.dur)+'</span><span class="row"><button class="btn" data-a="appr" data-v="'+i+'">Approve</button><button class="btn ghost" data-a="decl" data-v="'+i+'">Decline</button></span></li>'}).join(''):'<li><span class="muted">Nothing waiting.</span></li>')+'</ul></div>';
+};
+V.yoga=function(){
+ var ss=[['Gentle morning flow','Live','Tue 9:00 AM','25 min'],['Breath and release','Recorded','Anytime','15 min'],['Evening wind-down relaxation','Recorded','Anytime','12 min'],['Partner stretch and support','Live','Sat 10:00 AM','30 min']];
+ return sec('Prenatal Yoga Studio','Live and recorded sessions led by Antoinnette.')+
+ '<div class="notice warn">Check with your care provider before starting any exercise program, and stop if something feels wrong. Session times below are examples.</div>'+'<figure class="ph wide"><img src="img/yoga-outdoors.jpg" alt="Antoinnette seated in a hands-at-heart pose on a mat on a sunny lawn" style="object-position:center 62%"></figure>'+
+ '<div class="grid">'+ss.map(function(s){return '<div class="card"><span class="tag'+(s[1]=='Live'?' dark':'')+'">'+s[1]+'</span><h3>'+s[0]+'</h3><p class="muted">'+s[2]+' · '+s[3]+'</p></div>'}).join('')+'</div>'+
+ '<div class="split"><div class="card" style="text-align:center"><h3>Paced breathing</h3><p class="muted">Breathe in for 4 seconds, out for 6. A longer exhale is a common relaxation cue in childbirth classes.</p><div id="breath" class="breath"><span id="bcue">Ready</span></div><button class="btn" data-a="breath" id="bbtn">Start</button></div>'+
+ '<div class="card sand"><h3>Short guided relaxation</h3><ol class="steps"><li>Settle somewhere supported. Let your shoulders drop.</li><li>Soften your jaw, then your hands.</li><li>Breathe out slowly and let the exhale lengthen.</li><li>Silently repeat: “I trust myself.”</li></ol></div></div>';
+};
+V.journey=function(){
+ var w=S.week,tri=w<=13?'First trimester':w<=27?'Second trimester':'Third trimester';
+ var focus={'First trimester':'Name what you hope for and who you want around you.','Second trimester':'Build confidence, learn your options, and invite your circle.','Third trimester':'Rehearse your birth preferences and set your postpartum plan.'}[tri];
+ var ap=S.appts.slice().sort(function(a,b){return a.d-b.d});
+ return sec('My Pregnancy Journey','Your timeline, milestones, appointments and plans in one place.')+
+ '<div class="card"><label><span id="wkl">Week '+w+' · '+tri+'</span><input type="range" id="wk" min="4" max="40" value="'+w+'"></label><p><b>Mindset focus:</b> '+focus+'</p><p class="muted">Dates and medical milestones come from your care provider. This timeline is for your own notes and planning.</p></div>'+
+ '<div class="split"><div class="card"><h3>Appointment reminders</h3><form class="form" data-f="appt"><label>What<input id="ap-t" required placeholder="Prenatal visit"></label><label>Date<input id="ap-d" type="date" required></label><div class="full"><button class="btn" type="submit">Add reminder</button></div></form><ul class="list">'+(ap.length?ap.map(function(a){var n=Math.round((a.d-new Date(new Date().toDateString()))/864e5);return '<li><span><b>'+esc(a.t)+'</b> · '+fmtD(a.d)+'</span><span class="tag">'+(n<0?'Past':n===0?'Today':'In '+n+' day'+(n>1?'s':''))+'</span></li>'}).join(''):'<li><span class="muted">No appointments yet.</span></li>')+'</ul></div>'+
+ '<div class="card"><h3>Milestone journal</h3><form class="form" data-f="moment"><label class="full">A moment worth keeping<textarea id="mo-t" required placeholder="First kick, a good appointment, a conversation..."></textarea></label><div class="full"><button class="btn" type="submit">Save to week '+w+'</button></div></form><ul class="list">'+S.moments.slice().reverse().map(function(m){return '<li><span>'+esc(m.t)+'</span><span class="tag">Week '+m.w+'</span></li>'}).join('')+'</ul></div></div>'+
+ '<div class="split"><div class="card"><h3>Birth preferences</h3><ul class="list">'+S.prefs.map(function(p){return '<li><span>'+esc(p)+'</span></li>'}).join('')+'</ul><form class="row" data-f="pref"><input id="pf-t" placeholder="Add a preference" style="flex:1"><button class="btn alt" type="submit">Add</button></form><p class="muted">Shared with your partner in the Birth Command Center, never with anyone you have not allowed.</p></div>'+
+ '<div class="card"><h3>Postpartum planning</h3><ul class="list">'+S.pp.map(function(p,i){return '<li><label style="flex-direction:row;align-items:center;gap:8px;font-weight:500"><input type="checkbox" style="width:auto" data-a="pp" data-v="'+i+'" '+(p.d?'checked':'')+'>'+esc(p.t)+'</label></li>'}).join('')+'</ul></div></div>';
+};
+V.circle=function(){
+ return sec('Family Support Network','Invite the people who will help, give each a role, and share only what you approve.')+
+ '<div class="split"><div class="card"><h3>Your circle <span class="tag ex">Example people</span></h3><ul class="list">'+S.members.map(function(m,i){return '<li><span class="row"><span class="av">'+ini(m.n)+'</span>'+esc(m.n)+'</span><select aria-label="Role for '+esc(m.n)+'" data-a="role" data-v="'+i+'" style="width:auto">'+['Partner','Grandparent','Sibling','Trusted friend'].map(function(r){return '<option'+(r===m.r?' selected':'')+'>'+r+'</option>'}).join('')+'</select></li>'}).join('')+'</ul>'+
+ '<form class="form" data-f="inv"><label>Name<input id="iv-n" required></label><label>Role<select id="iv-r"><option>Partner</option><option>Grandparent</option><option>Sibling</option><option>Trusted friend</option></select></label><div class="full"><button class="btn" type="submit">Add to circle</button></div></form></div>'+
+ '<div class="card sand"><h3>What each role can see</h3><div class="scroller"><table><tbody>'+Object.keys(ROLEPERM).map(function(r){return '<tr><th>'+r+'</th><td>'+ROLEPERM[r]+'</td></tr>'}).join('')+'</tbody></table></div></div></div>'+
+ '<div class="card"><h3>Approved updates</h3><form class="form" data-f="upd"><label class="full">Share an update<textarea id="up-t" required placeholder="Short news for your circle"></textarea></label><div class="full chips" id="up-to">'+['Partner','Grandparent','Sibling','Trusted friend'].map(function(r){return '<label style="flex-direction:row;gap:6px;align-items:center;font-weight:500"><input type="checkbox" style="width:auto" value="'+r+'" checked>'+r+'</label>'}).join('')+'</div><div class="full"><button class="btn" type="submit">Share update</button></div></form><ul class="list">'+S.updates.map(function(u){return '<li><span>'+esc(u.t)+'</span><span class="tag">To '+u.to.join(', ')+'</span></li>'}).join('')+'</ul></div>';
+};
+V.command=function(){
+ var as=S.as,v=VIS[as],mom=as==='Mom';
+ function lock(t){return '<div class="card lock sand"><h3>'+t+'</h3><p class="muted">Not shared with the '+as.toLowerCase()+' role. Mom controls this.</p></div>'}
+ var o='';
+ o+=v.indexOf('prefs')<0?lock('Birth preferences'):'<div class="card"><h3>Birth preferences</h3><ul class="list">'+S.prefs.map(function(p){return '<li><span>'+esc(p)+'</span></li>'}).join('')+'</ul></div>';
+ o+=v.indexOf('contacts')<0?lock('Contacts'):'<div class="card"><h3>Contacts</h3><ul class="list">'+S.contacts.map(function(c){return '<li><span><b>'+esc(c.n)+'</b> · '+esc(c.r)+'</span><span class="muted">'+esc(c.p)+'</span></li>'}).join('')+'</ul>'+(mom?'<form class="form" data-f="contact"><label>Name<input id="ct-n" required></label><label>Role<input id="ct-r" placeholder="Midwife, hospital..."></label><label class="full">Phone<input id="ct-p" type="tel"></label><div class="full"><button class="btn alt" type="submit">Add contact</button></div></form>':'')+'</div>';
+ o+=v.indexOf('appts')<0?lock('Appointments'):'<div class="card"><h3>Appointments</h3><ul class="list">'+(S.appts.length?S.appts.map(function(a){return '<li><span>'+esc(a.t)+'</span><span class="tag">'+fmtD(a.d)+'</span></li>'}).join(''):'<li><span class="muted">Add appointments in My Journey.</span></li>')+'</ul></div>';
+ o+=v.indexOf('resp')<0?lock('Family responsibilities'):'<div class="card"><h3>Family responsibilities</h3><ul class="list">'+S.resp.map(function(r){return '<li><span>'+esc(r.t)+'</span><span class="tag">'+esc(r.w)+'</span></li>'}).join('')+'</ul></div>';
+ o+=v.indexOf('bag')<0?lock('Hospital bag checklist'):'<div class="card"><h3>Hospital bag checklist</h3><ul class="list">'+S.bag.map(function(b,i){return '<li><label style="flex-direction:row;align-items:center;gap:8px;font-weight:500"><input type="checkbox" style="width:auto" data-a="bag" data-v="'+i+'" '+(b[1]?'checked':'')+'>'+b[0]+'</label></li>'}).join('')+'</ul><p class="muted">Check your hospital’s own list too.</p></div>';
+ o+=v.indexOf('meals')<0?lock('Meal and support calendar'):'<div class="card"><h3>Postpartum meal and support calendar</h3><ul class="list">'+S.meals.map(function(m,i){return '<li><span>'+m.d+'</span>'+(m.w?'<span class="tag">'+esc(m.w)+'</span>':(mom?'<span class="muted">Open</span>':'<button class="btn ghost" data-a="claim" data-v="'+i+'">I can help</button>'))+'</li>'}).join('')+'</ul></div>';
+ return sec('Family Birth Command Center','One permission-controlled dashboard for birth day and the first week at home.')+
+ '<div class="card sand"><label>View as<select id="viewas">'+Object.keys(VIS).map(function(r){return '<option'+(r===as?' selected':'')+'>'+r+'</option>'}).join('')+'</select></label><p class="muted">Switch roles to see how permissions change what each person sees.</p></div><div class="grid">'+o+'</div>';
+};
+var SIM=[
+ {id:'partner',n:'Partner support in early labor',d:'Practice how to help without hovering or taking over.',steps:[
+  {q:'Your partner is breathing slowly and has gone quiet. She closes her eyes during a surge. What do you do?',o:[['Keep your voice low and stay close without talking.','Quiet presence respects her focus and is often what people ask for. Check in between surges.',1],['Ask three questions about how she feels.','Questions can pull her out of her rhythm. Save them for the breaks.',0],['Leave to make phone calls.','She may want you near. Ask first, and plan calls for later.',0]]},
+  {q:'Between surges she says she is thirsty and her back aches. What next?',o:[['Offer water and ask whether she wants pressure on her back.','Offering a specific choice is easy to answer. Follow her lead on touch.',1],['Tell her to push through it.','Support means responding to what she needs, not directing her effort.',0],['Suggest an immediate change of plan.','Raise concerns with the care team and your doula, not as a first reaction.',0]]}]},
+ {id:'prefs',n:'Preference talk with your provider',d:'Practice asking clear questions using the BRAIN framework (Benefits, Risks, Alternatives, Intuition, Nothing).',steps:[
+  {q:'At a prenatal visit you want to talk through your preferences. How do you open?',o:[['Share your top two priorities and ask how the team can support them.','Starting with priorities invites a conversation and gives the provider something concrete.',1],['Hand over a long list and wait.','A long list can feel like a checklist. Lead with what matters most.',0],['Skip the topic so you do not seem difficult.','Providers expect these conversations. Asking early leaves room to talk.',0]]},
+  {q:'Your provider mentions a possible intervention. What is a useful question?',o:[['What are the benefits, the risks, and the alternatives? What if we wait?','This is the BRAIN framework in plain words, and it keeps the decision informed and shared.',1],['Do whatever you think is best.','Trusting your team is fine, but asking one question keeps you part of the decision.',0],['I will refuse anything like that.','Absolutes close the conversation. Ask for information first.',0]]}]},
+ {id:'advocacy',n:'Asking for a moment to decide',d:'Practice speaking up respectfully on birth day.',steps:[
+  {q:'A nurse suggests a change to your plan during labor. It does not sound urgent. What do you say?',o:[['Thank you. Can you explain why, and can we have a few minutes to talk?','Polite, specific, and it asks for time without blocking care.',1],['No, that is not in my plan.','A plan guides conversations, it does not end them. Ask the reason first.',0],['Nothing. You go along to avoid friction.','Staying silent can leave you with questions later. A short question is enough.',0]]},
+  {q:'The team says the situation is urgent. What helps most?',o:[['Ask for a one-line reason and follow their guidance.','In true emergencies, speed matters. You can ask for debriefing afterwards.',1],['Insist on a full discussion first.','When time matters, a brief reason is the right ask. Save the long talk for later.',0]]}]}];
+V.sim=function(){
+ var s=S.sim,sc=SIM.filter(function(x){return x.id===s.sc})[0];
+ if(!sc)return sec('Birth Preparation Simulator','Practice conversations and support skills before the day. This builds communication confidence. It does not predict your birth.')+
+ '<div class="grid">'+SIM.map(function(x){return '<button class="card opt" data-a="scn" data-v="'+x.id+'"><h3>'+x.n+'</h3><span class="muted">'+x.d+'</span></button>'}).join('')+'<a class="card" href="#yoga"><h3>Breathing and relaxation</h3><span class="muted">Open the paced breathing guide in the Yoga Studio.</span></a></div>';
+ if(s.step>=sc.steps.length)return sec(sc.n)+'<div class="card sand"><h3>Done</h3><p>You chose the supportive response '+s.good+' of '+sc.steps.length+' times. Talk through any that surprised you with Antoinnette.</p><div class="btns"><button class="btn" data-a="scn" data-v="'+sc.id+'">Try again</button><button class="btn ghost" data-a="scx">All scenarios</button></div></div>';
+ var st=sc.steps[s.step];
+ return sec(sc.n,'Step '+(s.step+1)+' of '+sc.steps.length)+'<div class="card"><h3>'+st.q+'</h3>'+st.o.map(function(o,i){var cls=s.pick===null?'':(o[2]?' good':(s.pick===i?' bad':''));return '<button class="opt'+cls+'" data-a="pk" data-v="'+i+'" '+(s.pick!==null?'disabled':'')+'>'+o[0]+'</button>'}).join('')+(s.pick!==null?'<div class="notice">'+st.o[s.pick][1]+'</div><div><button class="btn" data-a="nx">'+(s.step+1<sc.steps.length?'Next':'Finish')+'</button></div>':'')+'</div>';
+};
+var MOODS=['Calm','Hopeful','Joyful','Tired','Anxious','Overwhelmed'],AFF=['My body knows how to do this.','I can ask questions and make informed choices.','I am surrounded by people who love me.','I trust myself.','I can do hard things one breath at a time.'];
+var THEMES={'Rest and sleep':/sleep|tired|rest|exhaust/i,'Family':/family|partner|mom|sister|mother|husband|sibling|friend/i,'Body':/body|back|nausea|kick|belly|energy/i,'Birth':/birth|labor|hospital|doula|plan/i,'Worry':/worry|worried|scared|afraid|nervous|anxious/i};
+var CRISIS=/hopeless|can'?t cope|no point|hurt myself|suicid|end it all|want to die/i;
+V.journal=function(){
+ var j=S.jr,en=j.entries,th=Object.keys(THEMES).map(function(k){return [k,en.filter(function(e){return THEMES[k].test(e.t)}).length]}).filter(function(x){return x[1]});
+ var hard=en.slice(-3).filter(function(e){return e.mood==='Anxious'||e.mood==='Overwhelmed'}).length>=3||en.some(function(e){return CRISIS.test(e.t)});
+ return sec('Maternal Wellness Journal','Check in, write or dictate, and keep what matters. It notices themes. It never diagnoses.')+'<figure class="ph wide"><img src="img/reflection-beach.jpg" alt="Antoinnette sitting quietly on a beach towel, reading a small card" style="object-position:center 55%"></figure>'+
+ (hard?'<div class="notice warn"><b>You have been carrying a lot.</b> You do not have to handle it alone. Tell your care provider, and reach out to Antoinnette. Free, confidential support: Postpartum Support International HelpLine 1-800-944-4773, National Maternal Mental Health Hotline 1-833-852-6262 (call or text), or call or text 988 if you feel unsafe. In an emergency, call 911.</div>':'')+
+ '<div class="card"><h3>Today’s check-in</h3><div class="chips">'+MOODS.map(function(m){return '<button class="chip" data-a="mood" data-v="'+m+'" aria-pressed="'+(j.mood===m)+'">'+m+'</button>'}).join('')+'</div>'+
+ '<form class="form" data-f="jr"><label class="full">What is on your mind?<textarea id="jr-t" required></textarea></label><label>One thing I am grateful for<input id="jr-g"></label><label>Affirmation<select id="jr-a">'+AFF.map(function(a){return '<option>'+a+'</option>'}).join('')+'</select></label><div class="full row"><button class="btn" type="submit">Save entry</button><span class="muted">Voice-to-text: use your device’s dictation key for now. In-app voice journaling comes with the production build.</span></div></form></div>'+
+ '<div class="split"><div class="card"><h3>Entries</h3><ul class="list">'+(en.length?en.slice().reverse().map(function(e){return '<li style="flex-direction:column;align-items:flex-start"><span class="tag">'+(e.mood||'No mood chosen')+' · '+e.when+'</span><span>'+esc(e.t)+'</span>'+(e.g?'<span class="muted">Grateful for: '+esc(e.g)+'</span>':'')+'<span class="muted">“'+esc(e.a)+'”</span></li>'}).join(''):'<li><span class="muted">Your first entry will appear here.</span></li>')+'</ul></div>'+
+ '<div class="card sand"><h3>Themes</h3>'+(th.length?'<div class="chips">'+th.map(function(x){return '<span class="tag">'+x[0]+' · '+x[1]+'</span>'}).join('')+'</div>':'<p class="muted">Themes appear after a few entries.</p>')+'<p class="muted">Based on simple word matching. It is not an assessment. Share what you notice with your care provider.</p></div></div>';
+};
+function intent(t){
+ t=t.toLowerCase();
+ if(/bleed|contraction|baby.*(not moving|less)|movement|fever|headache|vision|swelling|leak|water broke|severe|chest pain|can.?t breathe|dizzy/.test(t))return {u:1,t:'I cannot assess symptoms, and this should not wait for me. Contact your care provider or labor and delivery unit now. If it feels like an emergency, call 911. I am happy to help you write down what you want to tell them.'};
+ if(/hopeless|suicid|hurt myself|want to die|no point/.test(t))return {u:1,t:'I am glad you told me. You deserve support right now. Please call or text 988, or call 911 if you are in danger. You can also reach the National Maternal Mental Health Hotline at 1-833-852-6262. I can help you reach Antoinnette too.'};
+ if(/doula/.test(t))return {t:'A doula gives non-medical emotional, physical and informational support during pregnancy, birth and early postpartum. She does not replace your doctor or midwife. Antoinnette also offers prenatal mindset coaching. Want to see her services?',l:['book','See services']};
+ if(/book|price|cost|service|consult|schedule/.test(t))return {t:'Antoinnette offers Prenatal Mindset Coaching, Birth Doula Support, and Workshops & Circles. Pricing and times are hers to set, so the best next step is to request a consultation.',l:['book','Book a consultation']};
+ if(/question|provider|doctor|midwife|appointment/.test(t))return {t:'Pick a topic below and I will draft questions to bring to your provider.',q:1};
+ if(/worr|anx|scared|nervous|afraid|overwhelm|stress/.test(t))return {t:'That sounds heavy, and it is common to feel this way. Writing it down can help, and Antoinnette can talk it through with you. If the worry stays strong or affects sleep and eating, tell your care provider.',l:['journal','Open my journal']};
+ return {t:'I can explain Antoinnette’s services, help you prepare questions for your care provider, or connect you with her for human support. I cannot diagnose or give medical advice. What would help?',l:['book','Talk to Antoinnette']};
+}
+var PQ={'Birth preferences':['Which of my preferences does this hospital or practice support routinely?','What would change my plan, and how will you tell me?','Who will be with me, and can my doula and partner stay?'],'Pain relief':['What options are available here, and when can I choose them?','What are the benefits and risks of each?','What non-medication options does the unit offer?'],'Induction':['Under what circumstances would you suggest induction?','What are the benefits, risks and alternatives, including waiting?','How long might it take, and what happens next if it does not work?'],'Postpartum recovery':['What is normal in the first weeks, and what should make me call you?','When is my first follow-up?','Who can I contact about mood or sleep concerns?'],'Feeding':['What feeding support does the hospital offer?','Who can I call after we go home?','What if feeding does not go as planned?'],'Newborn care':['What checks and screenings will my baby have, and when?','When should I call the pediatrician?','What should I know about safe sleep?']};
+V.companion=function(){
+ return sec('AI Companion','Educational answers, service guidance, and routes to Antoinnette for human support.')+
+ '<div class="notice warn">Prototype: replies here are scripted to demonstrate the guardrails. The live build connects a language model with the same rules. It never diagnoses, and it sends symptom questions to your care provider.</div>'+
+ '<div class="split"><div class="card"><div class="chat" id="chat">'+S.chat.map(function(m){return '<div class="msg '+(m.r==='me'?'me':'ai'+(m.u?' urgent':''))+'">'+esc(m.t)+(m.l?'<br><a href="#'+m.l[0]+'" style="color:inherit"><b>'+m.l[1]+'</b></a>':'')+'</div>'}).join('')+'</div>'+
+ '<form class="row" data-f="chat"><input id="ch-t" placeholder="Ask a question" aria-label="Message" style="flex:1" autocomplete="off"><button class="btn" type="submit">Send</button></form>'+
+ '<div class="chips">'+['What does a doula do?','Help me prepare questions for my doctor','I feel worried'].map(function(q){return '<button class="chip" data-a="ask" data-v="'+q+'">'+q+'</button>'}).join('')+'</div></div>'+
+ '<div style="display:grid;gap:14px"><div class="card sand"><h3>Questions for your provider</h3><div class="chips">'+Object.keys(PQ).map(function(k){return '<button class="chip" data-a="pq" data-v="'+k+'">'+k+'</button>'}).join('')+'</div>'+(S.pq.length?'<ul class="list">'+S.pq.map(function(q){return '<li><span>'+q+'</span></li>'}).join('')+'</ul>':'')+'</div>'+
+ '<div class="card"><h3>Journey memory</h3><label style="flex-direction:row;align-items:center;gap:8px;font-weight:500"><input type="checkbox" style="width:auto" data-a="rem" '+(S.remember?'checked':'')+'>Let the companion remember my goals and learning progress</label>'+(S.remember?'<form class="row" data-f="goal"><input id="gl-t" placeholder="A goal, like feeling calm in labor" style="flex:1"><button class="btn alt" type="submit">Add</button></form><ul class="list">'+(S.goals.length?S.goals.map(function(g){return '<li><span>'+esc(g)+'</span></li>'}).join(''):'<li><span class="muted">No goals saved.</span></li>')+'</ul>':'<p class="muted">Off. Nothing is remembered unless you turn this on.</p>')+'</div></div></div>'+
+ '<div class="card" style="margin-top:14px"><span class="tag">Beta</span><h3>Live AI companion</h3><p>'+(S.ai?'Live AI is on. Replies are written by Claude with safety limits: no diagnosis, no medication doses, and urgent symptoms always get the emergency message.':'Switch from scripted answers to a live AI that can answer open questions, with the same safety limits.')+'</p><p class="muted">Your messages go to Claude to write the reply. Leave out names and medical details. Signed-in viewers only.</p><div class="row">'+(S.ai?'<button class="btn ghost" data-a="aioff" type="button">Turn off</button>':'<button class="btn" data-a="aion" type="button">Turn on live AI</button>')+'</div><p class="muted" id="ai-msg"></p></div>'+
+ '<div class="card sage" style="margin-top:14px"><span class="tag">Engine option</span><h3>PyGPT</h3><p>An open-source desktop AI assistant. It runs from Python source and can connect to cloud AI services or to a local Ollama model on the same computer.</p><ul class="list"><li>Licence: open source</li><li>Setup: run from Python source</li><li>Models: cloud APIs or local Ollama</li></ul><p class="muted">Privacy: a cloud API sends what you type to that provider. A local Ollama model keeps it on your own computer. Because the companion handles pregnancy questions, a local model is the more private choice. The companion never diagnoses and always points to your care team.</p></div>';
+};
+V.partner=function(){
+ return sec('Partner with Antoinnette','For OB/GYN practices, clinics, nurse-midwives, midwife practices, birth centers and premium wellness partners who want a trusted, non-clinical support partner for the families they serve.')+
+ '<div class="split"><div style="display:grid;gap:14px"><div class="card sand"><h3>What partnership can look like</h3><ul class="list"><li><span>Refer families who want continuous, personal birth support</span></li><li><span>Co-host prenatal classes, workshops and family circles</span></li><li><span>Premium collaborations for concierge and high-touch care models</span></li></ul></div><div class="card sage"><h3>Clear roles</h3><p>A doula provides emotional, physical and informational support. She does not give medical advice or replace your clinical team, and she works within the plan your team sets with the family.</p></div><p class="muted">Open to partners in Las Vegas, Phoenix, Utah and California.</p></div>'+
+ '<div class="card"><h3>Start a conversation</h3><form class="form" data-f="partner">'+
+ '<label>Your name<input id="pt-name" required autocomplete="name"></label>'+
+ '<label>Practice or business<input id="pt-biz" required autocomplete="organization"></label>'+
+ '<label>Category<select id="pt-cat">'+PCATS.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select></label>'+
+ '<label>How would you like to work together?<select id="pt-fit">'+PFITS.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select></label>'+
+ '<label>Email<input id="pt-mail" type="email" required autocomplete="email"></label>'+
+ '<label>Phone<input id="pt-phone" type="tel" autocomplete="tel"></label>'+
+ '<label>Website<input id="pt-web" placeholder="https://"></label>'+
+ '<label>City<input id="pt-city"></label>'+
+ '<label class="full">Market<select id="pt-mkt">'+MARKETS.map(function(m){return '<option>'+m+'</option>'}).join('')+'</select></label>'+
+ '<label class="full">Tell us about your patients or clients and what you have in mind<textarea id="pt-notes"></textarea></label>'+
+ '<label class="full" style="flex-direction:row;gap:8px;align-items:flex-start;font-weight:500"><input id="pt-ok" type="checkbox" required style="width:auto;margin-top:4px">I agree to be contacted about this inquiry.</label>'+
+ '<div class="full"><button class="btn" type="submit">Send inquiry</button></div></form>'+doneCard('partner')+'</div></div>';
+};
+V.trust=function(){
+ var a=S.admin;
+ return sec('Reviews & trust','Social proof here comes from real clients and real records only.')+
+ '<div class="split"><div class="card"><h3>Client reviews</h3><div id="rv-list"></div>'+
+ (a?'<details><summary><b>Add a real Google review</b></summary><p class="muted" style="margin-top:8px">Copy the review exactly as written, with the reviewer’s name and the link to it on Google. Nothing is added without that link.</p><form class="form" data-f="review" style="margin-top:10px"><label>Reviewer name as shown<input id="rv-n" required></label><label>Rating<select id="rv-r"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label><label class="full">Review text<textarea id="rv-t" required></textarea></label><label>Date (optional)<input id="rv-d" type="date"></label><label>Link to the review on Google<input id="rv-u" placeholder="https://" required></label><div class="full row"><button class="btn" type="submit">Add review</button><span id="rv-msg" class="muted" role="status"></span></div></form></details>':'')+'</div>'+
+ '<div style="display:grid;gap:14px"><div class="card sand"><h3>Find Antoinnette on Google</h3><div id="gb-body"></div>'+
+ (a?'<details><summary><b>Set her Google links</b></summary><form class="form" data-f="gbp" style="margin-top:10px"><label class="full">Google Business Profile link<input id="gb-url" placeholder="https://" value="'+esc(S.trust.gbp)+'"></label><label class="full">Google Maps link<input id="gm-url" placeholder="https://" value="'+esc(S.trust.maps)+'"></label><div class="full row"><button class="btn" type="submit">Save links</button><span id="gb-msg" class="muted" role="status"></span></div></form></details>':'')+'</div>'+
+ '<div class="card" style="border-style:dashed"><span class="tag ex">Phase 2 placeholder</span><h3>Verified business identity</h3><p class="muted">A SHA-256 fingerprint of Antoinnette’s business details, published so anyone can check that this site and her business record match.</p><div class="badge"><b>SHA-256</b><code>pending issuance</code></div><ul class="list"><li><span>Business name and owner</span><span class="tag">To be supplied</span></li><li><span>Website domain</span><span class="tag">To be supplied</span></li><li><span>Certifications and memberships</span><span class="tag">To be supplied</span></li></ul></div></div></div>';
+};
+V.leads=function(){
+ if(!S.admin)return sec('Lead bank','Private to Antoinnette’s team.')+'<div class="card sand lock"><h3>Team access only</h3><p>This view holds personal information from consultation requests and partner inquiries, so it opens only for editors of this page.</p></div>';
+ var f=S.lf;
+ return sec('Lead bank','Every lead in the same eleven columns HoneyBook imports. Filter, then export.')+
+ '<div class="card"><div class="form"><label class="full">Search<input id="lb-q" value="'+esc(f.q)+'" placeholder="Name, business, city"></label><label>Door<select id="lb-door"><option value="">All</option><option value="mom"'+(f.door==='mom'?' selected':'')+'>Expecting mothers</option><option value="partner"'+(f.door==='partner'?' selected':'')+'>Partners</option></select></label><label>Category<select id="lb-cat"></select></label><label>Market<select id="lb-mkt"></select></label><label>Priority<select id="lb-prio"></select></label></div></div>'+
+ '<div class="row"><button class="btn" data-a="lexp">Export CSV</button><button class="btn ghost" data-a="lcopy">Copy CSV</button><span id="lb-msg" class="muted" role="status"></span></div>'+
+ '<div id="lb-body"></div>'+
+ '<details class="card"><summary><b>Export-ready text</b></summary><textarea id="lb-csv" readonly style="margin-top:10px;min-height:160px;font-family:ui-monospace,monospace;font-size:.8rem"></textarea></details>'+
+ '<details class="card"><summary><b>Import leads from CSV</b></summary><p class="muted" style="margin-top:8px">The first row must hold the headers: '+COLS.join(', ')+'. Rows already in the bank (same email, or same name and business) are skipped.</p><div class="form" style="margin-top:10px"><label class="full">Choose a CSV file<input id="imp-file" type="file" accept=".csv,text/csv"></label><label class="full">Or paste CSV text<textarea id="imp-text" style="min-height:120px;font-family:ui-monospace,monospace;font-size:.8rem"></textarea></label><div class="full row"><button class="btn" data-a="limp" type="button">Import</button><span id="imp-msg" class="muted" role="status"></span></div></div></details>'+
+ '<details class="card"><summary><b>Add a lead by hand</b></summary><form class="form" data-f="mlead" style="margin-top:10px"><label>Contact Name<input id="ml-contact" required></label><label>Business<input id="ml-business"></label><label>Category<input id="ml-category" list="ml-cats" required></label><datalist id="ml-cats"><option>Expecting parent</option>'+PCATS.map(function(c){return '<option>'+c+'</option>'}).join('')+'</datalist><label>Phone<input id="ml-phone"></label><label>Email<input id="ml-email" type="email"></label><label>Website<input id="ml-website"></label><label>City<input id="ml-city"></label><label>Market<select id="ml-market">'+MARKETS.map(function(m){return '<option>'+m+'</option>'}).join('')+'</select></label><label>Fit Type<input id="ml-fit"></label><label>Source<input id="ml-source" placeholder="Referral, event, outreach"></label><label class="full">Why It Fits / Notes<textarea id="ml-notes"></textarea></label><div class="full row"><button class="btn" type="submit">Add to lead bank</button><span id="ml-msg" class="muted" role="status"></span></div></form></details>';
+};
+V.growth=function(){
+ var g=S.gr;
+ var ui=function(id,l,ph,v){return '<label>'+l+'<input id="'+id+'" placeholder="'+(ph||'')+'" value="'+esc(v||'')+'"></label>'};
+ var utm='';if(g.utmBase){var b=isHttps(g.utmBase)?g.utmBase:'https://'+g.utmBase.replace(/^https?:\/\//,'');utm=b+(b.indexOf('?')<0?'?':'&')+'utm_source='+encodeURIComponent(g.utmSrc)+'&utm_medium=social&utm_campaign='+encodeURIComponent(g.utmCamp||'consultation')}
+ return sec('Growth studio','Phase 2 tools for bringing in expecting mothers and referral partners. Each one below works as a planning tool today. Live connections are listed under "To connect".')+
+ '<div class="card"><span class="tag">Door 1 and 2</span><h3>Facebook and Instagram lead capture</h3><p class="muted">Lead forms on Meta land in the same 11 columns. Build a tracked link for each post or ad so the Source column says where the lead came from.</p>'+
+ '<div class="form">'+ui('ut-base','Page to send people to','momma-mindframe.com/#book',g.utmBase)+'<label>Channel<select id="ut-src">'+['facebook','instagram'].map(function(x){return '<option'+(g.utmSrc===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select></label>'+ui('ut-camp','Campaign name','spring-birth-prep',g.utmCamp)+'<div class="full row"><button class="btn" data-a="utm" type="button">Build link</button></div></div>'+(utm?'<div class="notice"><b>Tracked link</b><br><code style="overflow-wrap:anywhere">'+esc(utm)+'</code></div>':'')+
+ '<p class="muted"><b>To connect:</b> Meta Lead Ads webhook to the lead endpoint, mapping full_name to Contact Name, email to Email, phone_number to Phone, city to City, Source set to "Meta lead ad".</p></div>'+
+ '<div class="card sand"><span class="tag">Phase 2</span><h3>AI sales concierge</h3><p class="muted">Answers questions about services, and offers a consultation time. It never gives medical advice and never discusses price before Antoinnette has spoken with the family. Scripted preview below.</p>'+
+ '<div class="chat" style="max-height:260px">'+g.chat.map(function(m){return '<div class="msg '+(m.r==='me'?'me':'ai')+'">'+esc(m.t)+'</div>'}).join('')+'</div>'+
+ '<div class="chips">'+CQ.map(function(q,i){return '<button class="chip" data-a="cq" data-v="'+i+'">'+q[0]+'</button>'}).join('')+'</div><details><summary><b>Ask the concierge to arrange a consultation</b></summary><form class="form" data-f="concierge" style="margin-top:10px"><label>Your name<input id="cc-name" required></label><label>Email<input id="cc-mail" type="email" required></label><label>Phone<input id="cc-phone" type="tel"></label><label>City<input id="cc-city"></label><label class="full">Area<select id="cc-mkt">'+MARKETS.map(function(m){return '<option>'+m+'</option>'}).join('')+'</select></label><label class="full" style="flex-direction:row;gap:8px;align-items:flex-start;font-weight:500"><input id="cc-ok" type="checkbox" required style="width:auto;margin-top:4px">I agree to be contacted about a consultation.</label><div class="full"><button class="btn" type="submit">Request consultation</button></div></form>'+doneCard('concierge')+'</details></div>'+
+ '<div class="card"><span class="tag">Phase 2</span><h3>Video ad studio: brief builder</h3><p class="muted">Turns a few choices into a shot list and script for a 30-second ad. It writes to the premium, trust-first tone and never uses discount language or invented claims. Rendering the video itself needs a video tool connected.</p>'+
+ '<div class="form"><label>Audience<select id="ad-aud">'+['Expecting mothers in Las Vegas','Expecting mothers in Phoenix, Utah or California','Referring doctors and midwives'].map(function(x){return '<option'+(g.adAud===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select></label><label>Angle<select id="ad-ang">'+['Trust yourself: mindset and confidence','Your whole circle, included','A keepsake: Baby Voice Legacy'].map(function(x){return '<option'+(g.adAng===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select></label><div class="full"><button class="btn" data-a="ad" type="button">Write the brief</button></div></div>'+
+ (g.ad?'<div class="notice"><pre style="white-space:pre-wrap;margin:0;font:inherit">'+esc(g.ad)+'</pre></div>':'')+'</div>'+
+ '<div class="card sage"><span class="tag">Phase 2</span><h3>Blog and research journal for search and AI answers</h3><p class="muted">Each article opens with a direct answer, carries a short FAQ, and cites real sources. No statistics go in without a link. Drafts below are outlines for Antoinnette to write or approve.</p><ul class="list">'+BLOG.map(function(b){return '<li style="flex-direction:column;align-items:flex-start"><b>'+b[0]+'</b><span class="muted">Question answered: '+b[1]+'</span></li>'}).join('')+'</ul></div>'+
+ '<div class="card"><span class="tag">Phase 2</span><h3>Verifiable business identity</h3><p class="muted">Enter Antoinnette\u2019s business details exactly as they should be published. This computes a real SHA-256 fingerprint in your browser. Publishing it on her site and business listings lets anyone confirm the details have not changed.</p>'+
+ '<div class="form">'+ui('id-name','Legal business name','',g.idName)+ui('id-owner','Owner','Antoinnette Majors',g.idOwner)+ui('id-dom','Website domain','',g.idDom)+ui('id-lic','Certifications, comma separated','',g.idLic)+'<div class="full row"><button class="btn" data-a="hash" type="button">Compute fingerprint</button></div></div>'+(g.hash?'<div class="badge"><b>SHA-256</b><code>'+esc(g.hash)+'</code></div><p class="muted">This proves the text has not changed. It does not prove the details are true. That still needs a public record, such as a state business filing.</p>':'')+'</div>'+
+ '<div class="card sand"><h3>To connect</h3><ul class="list"><li><span>Lead endpoint (HoneyBook or your own) for the public forms</span></li><li><span>Meta Lead Ads webhook</span></li><li><span>A video generation tool for the ad studio</span></li><li><span>Live language model for the concierge, with the same rules</span></li><li><span>Custom domain and professional email</span></li></ul></div>';
+};
+var ARTICLES=[
+{id:'doula',title:'What does a birth doula do, and how is a doula different from a midwife?',answer:'A birth doula is a trained, non-medical support person who gives continuous emotional, physical and informational support before, during and just after birth. A midwife or doctor is a clinician who provides medical care. The two roles work side by side.',
+ body:['A doula does not deliver babies, give medical advice or make clinical decisions. She helps you prepare, stays with you through labor, suggests comfort measures, and helps you and your partner ask questions of your care team.','The evidence on continuous labor support is encouraging. A 2017 Cochrane review of 27 trials found that people who had continuous support were less likely to have a caesarean birth (average RR 0.75, 95% CI 0.64 to 0.88; 24 trials), and the reviewers identified no adverse effects of support. They also rated some findings, such as shorter labor and feeling more positive about the birth, as low-quality evidence. The review looked at support from several kinds of people, and it concluded that support from someone present solely to provide it, with at least modest training, such as a doula, appears beneficial.','ACOG Committee Opinion 766 (2019) states that continuous one-to-one emotional support, such as from a doula, is associated with improved outcomes for women in labor.','What a doula can promise is attention and preparation. She cannot promise a particular kind of birth, and your results depend on your health, your care team and your circumstances.'],
+ faq:[['Does a doula replace my midwife or doctor?','No. A doula gives non-medical support and works alongside your clinical team.'],['Can my partner still be involved?','Yes. A doula supports your partner too, including practical ways to help during labor.'],['When should I hire a doula?','Many families choose during the second trimester so there is time for prenatal visits, but any time in pregnancy is fine.']],
+ src:[['Bohren MA, et al. Continuous support for women during childbirth. Cochrane Database Syst Rev 2017;7:CD003766','https://www.cochrane.org/evidence/CD003766_continuous-support-during-childbirth'],['ACOG Committee Opinion No. 766: Approaches to Limit Intervention During Labor and Birth (summary)','https://read.qxmd.com/read/30681540/acog-committee-opinion-no-766-summary-approaches-to-limit-intervention-during-labor-and-birth']]},
+{id:'brain',title:'How to talk with your provider about birth decisions: five questions to ask',answer:'When your provider suggests a test or intervention, you can ask five questions, known as BRAIN: What are the benefits? What are the risks? What are the alternatives? What does my intuition tell me? What if we do nothing, or wait?',
+ body:['BRAIN is a decision aid taught by childbirth educators and doulas and printed in patient information from maternity services such as Lamaze and several NHS trusts. It is not a medical protocol. It is a way to keep a conversation clear and unhurried.','Use it early. Many routine choices, such as induction timing, can be discussed at a prenatal visit, when nobody is under time pressure. Write your questions down, bring your partner, and ask your provider what your own situation changes.','In a true emergency, the team may need to act quickly. Ask for a one-line reason, follow their guidance, and ask for a full debrief afterward.','Antoinnette helps families practice these conversations before the day, so asking feels natural.'],
+ faq:[['What does BRAIN stand for?','Benefits, Risks, Alternatives, Intuition, and Nothing (or waiting).'],['Is BRAIN medical advice?','No. It is a set of questions that helps you and your provider talk through options. Your provider advises on your medical situation.'],['Can I ask for time to decide?','In non-urgent situations, yes. Asking what happens if you wait is one of the five questions.']],
+ src:[['Lamaze International: Use your BRAIN when communicating with your care provider about birth','https://lamaze.org/Giving-Birth-with-Confidence/GBWC-Post/use-your-brain-when-communicating-with-your-care-provider-about-birth-1'],['Liverpool Women\u2019s NHS Foundation Trust: BRAIN','https://liverpoolwomens.nhs.uk/our-services/maternity/your-antenatal-care/brain'],['KFF Health News: Remember this acronym next time you\u2019re facing a big medical decision','https://kffhealthnews.org/mental-health/healthq-medical-decision-making-help-brain-acronym/']]}];
+function faqLD(a){return JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:a.faq.map(function(f){return {'@type':'Question',name:f[0],acceptedAnswer:{'@type':'Answer',text:f[1]}}})},null,2)}
+V.blog=function(){
+ return sec('Research journal','Answers for families and for the search engines and AI assistants they ask. Each article opens with a direct answer, cites real sources, and carries a short FAQ.')+
+ '<div class="notice warn">Drafts for Antoinnette to review, edit in her own voice and approve before they go on her site. Sources were checked against the publisher\u2019s pages.</div>'+
+ ARTICLES.map(function(a){return '<article class="card"><span class="tag ex">Draft</span><h2 style="font-size:1.35rem">'+esc(a.title)+'</h2><p style="font-weight:600">'+esc(a.answer)+'</p>'+a.body.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'<h3>Common questions</h3><ul class="list">'+a.faq.map(function(f){return '<li style="flex-direction:column;align-items:flex-start"><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></li>'}).join('')+'</ul><h3>Sources</h3><ul class="list">'+a.src.map(function(s){return '<li><a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a></li>'}).join('')+'</ul><details><summary><b>FAQ markup for search and AI answers</b></summary><textarea readonly style="margin-top:8px;min-height:140px;font-family:ui-monospace,monospace;font-size:.78rem">'+esc(faqLD(a))+'</textarea></details></article>'}).join('')+
+ '<div class="card sand"><h3>Coming next</h3><p class="muted">More articles on preparing your partner, building your postpartum plan, and the first weeks at home. Each one is written or approved by Antoinnette and cites real sources.</p></div>';
+};
+var SRC=[
+['Bornbir','Marketplace and lead board','Free profile; Premium $79.99/yr to reply','free','Families post requests with due dates. The platform reports 36 family requests in 90 days and 48 local doulas. Replying and seeing phone numbers needs Premium.','https://www.bornbir.com/north-las-vegas/nv/doula/jobs'],
+['BeHerVillage','Registry marketplace','Free profile, no commission','free','Friends and family fund services from a baby registry. Pro tier price is not published.','https://behervillage.com/partners/pricing'],
+['True Joy Birthing','First-time-mom app','Listing terms not published','ask','Las Vegas app that showed only 4 doulas when checked. Ask about terms before listing.','https://truejoybirthing.com/birth-support/las-vegas-nv/'],
+['DoulaMatch','Directory','$25/yr for years 1 to 3, then $40/yr','paid','Families search by due date. Publishing needs the annual fee.','https://DoulaMatch.net'],
+['Meela','Marketplace','Free starter; $7.99 per answered job (second-hand)','free','Request volume could not be confirmed. Treat as a second profile only.','https://hellomeela.com'],
+['Pomelo Care','Insurance network','Application; no fee published','gated','Clark County doula network. Needs NCB letter, NPI, Medicaid ID, liability insurance and background screening.','https://Builtin.com/job/doula-nevada/11914926'],
+['Carrot Fertility','Employer benefit directory','$100 application fee (second-hand)','gated','Mostly open when a member requests the doula by name. Needs $1M liability certificate.',''],
+['Partner referrals','Own channel','Free','free','OB/GYN practices, birth centers, clinics and nurse-midwives in Las Vegas, Phoenix, Utah and California. See the Lead Bank.',''],
+['Website forms and AI concierge','Own channel','Free','free','Consultation, partner and open-market forms on this site feed the Lead Bank.',''],
+['Google Business Profile','Own channel','Free','free','Add the profile link on the Reviews and Trust page once it exists.',''],
+['Meta lead ads','Paid channel (phase 2)','Ad spend; not connected','paid','Needs a Meta account and a webhook before leads can flow in.',''],
+['Care.com','General caregiver marketplace','Paid plans plus background check','no','No doula category. Checked and not recommended.','']];
+var PROF=['Birth doula','Prenatal mindset coach','Postpartum doula','OB/GYN','Nurse-midwife','Lactation consultant','Childbirth educator','Prenatal yoga instructor','Other'];
+function b64u(b){var s='';new Uint8Array(b).forEach(function(x){s+=String.fromCharCode(x)});return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function canon(o){if(Array.isArray(o))return '['+o.map(canon).join(',')+']';if(o&&typeof o==='object')return '{'+Object.keys(o).sort().map(function(k){return JSON.stringify(k)+':'+canon(o[k])}).join(',')+'}';return JSON.stringify(o)}
+function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('')}
+function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(hex)}
+function loadVault(){try{var v=JSON.parse(localStorage.getItem('mm-vault')||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
+function saveVault(){try{localStorage.setItem('mm-vault',JSON.stringify(S.vault))}catch(e){}}
+function addRec(type,ref,summary){
+ var prev=S.vault.length?S.vault[S.vault.length-1].hash:'GENESIS',at=new Date().toISOString(),id='MM-'+String(S.vault.length+1).padStart(4,'0');
+ return sha([type,ref,summary,at,prev].join('|')).then(function(h){var r={id:id,type:type,ref:ref,summary:summary,at:at,prev:prev,hash:h};S.vault.push(r);saveVault();return r})}
+function checkChain(list){var prev='GENESIS',out=[],p=Promise.resolve();
+ list.forEach(function(r){p=p.then(function(){return sha([r.type,r.ref,r.summary,r.at,r.prev].join('|'))}).then(function(h){out.push({id:r.id,digest:h===r.hash,chain:r.prev===prev});prev=r.hash})});
+ return p.then(function(){return out})}
+var PFCAT=['OB/GYN practice','Birth center','Nurse midwife','Lactation consultant','Prenatal yoga studio','Childbirth education class','Pediatrician','Newborn photographer','Baby boutique','Pregnancy resource center','Pelvic floor physical therapist','Maternity and baby store'];
+var TIERS={free:'Free to join',ask:'Ask first',paid:'Paid',gated:'Application needed',no:'Not recommended'};
+var ANCHOR_SOL='// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\n// Reference only. Not deployed, not audited.\n// Stores only a hash and a timestamp. No personal data goes on a ledger.\ncontract ProfileAnchor {\n  event Anchored(address indexed by, bytes32 indexed docHash, uint256 at);\n  mapping(bytes32 => uint256) public anchoredAt;\n  function anchor(bytes32 docHash) external {\n    require(anchoredAt[docHash] == 0, "already anchored");\n    anchoredAt[docHash] = block.timestamp;\n    emit Anchored(msg.sender, docHash, block.timestamp);\n  }\n}';
+V.market=function(){
+ var f=S.mkf||'all';
+ var rows=SRC.filter(function(s){return f==='all'||(f==='free'&&s[3]==='free')||(f==='paid'&&s[3]!=='free')});
+ var inp=function(id,l,t){return '<label>'+l+'<input id="'+id+'"'+(t?' type="'+t+'"':'')+'></label>'};
+ return sec('Lead sources and open market','Every channel where expecting families and referral partners can find Antoinnette, with what it costs and what it takes. Checked December 2026. Prices change, so confirm on each site.')+
+ '<div class="chips">'+[['all','All sources'],['free','Free to join'],['paid','Paid or gated']].map(function(c){return '<button class="chip" aria-pressed="'+(f===c[0])+'" data-a="mkf" data-v="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div>'+
+ '<div class="grid">'+rows.map(function(s){return '<div class="card"><span class="tag'+(s[3]==='free'?'':' ex')+'">'+TIERS[s[3]]+'</span><h3>'+esc(s[0])+'</h3><p class="muted">'+esc(s[1])+'</p><p><b>'+esc(s[2])+'</b></p><p>'+esc(s[4])+'</p>'+(s[5]?'<p><a href="'+esc(s[5])+'" target="_blank" rel="noopener">Open site</a></p>':'')+'</div>'}).join('')+'</div>'+
+ '<div class="notice warn">Marketplace requests are mostly budget-conscious. Bornbir shows a Las Vegas median package near $1,000, well below the $5,000+ priority audience. Expect partner referrals and direct referrals to carry the premium clients.</div>'+
+ sec('Partner finder','Find local businesses that serve expecting families and newborns, then add the good fits to the Lead Bank. Each link opens a normal Google Maps search in a new tab, so you review each business yourself.')+
+ '<div class="card"><div class="form"><label class="full">City and state<input id="pf-city" value="'+esc(S.pfc)+'"></label><div class="full row"><button class="btn" data-a="pfc" type="button">Update links</button></div></div><div class="chips" style="margin-top:10px">'+PFCAT.map(function(c){return '<a class="chip" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/'+encodeURIComponent(c+' '+S.pfc)+'">'+esc(c)+'</a>'}).join('')+'</div><p class="muted">For each good fit, copy the name, phone, website and a line on why it fits. Paste them as a CSV row in the Lead Bank import. Only add businesses, and leave out individual reviewers.</p></div>'+
+ sec('Open market','A shared board for the birth community: professionals offering services or taking referrals, and families looking for support.')+
+ ((S.market.length+S.mj.length)?'<div class="grid">'+S.mj.concat(S.market).map(function(m){return '<div class="card"><span class="tag">'+esc(m.kind||'Listing')+'</span><h3>'+esc(m.title||'')+'</h3><p>'+esc(m.body||'')+'</p><p class="muted">'+esc(m.city||'')+'</p></div>'}).join('')+'</div>':'<div class="card sand"><h3>No listings yet</h3><p class="muted">Listings appear here after Antoinnette reviews and approves them. Submit one below.</p></div>')+
+ '<div class="card"><h3>Add a listing</h3><form class="form" data-f="market">'+
+ '<label>I am<select id="mk-kind"><option>A professional offering services</option><option>A professional seeking referrals</option><option>A family seeking support</option></select></label>'+
+ inp('mk-name','Name')+inp('mk-mail','Email','email')+inp('mk-phone','Phone','tel')+inp('mk-city','City')+
+ '<label class="full">Area<select id="mk-mkt">'+MARKETS.map(function(m){return '<option>'+m+'</option>'}).join('')+'</select></label>'+
+ '<label class="full">What you offer or need<textarea id="mk-note" maxlength="500"></textarea></label>'+
+ '<label class="full" style="flex-direction:row;gap:8px;align-items:flex-start;font-weight:500"><input id="mk-ok" type="checkbox" required style="width:auto;margin-top:4px">I agree to be contacted and to have this listing reviewed before it is shown.</label>'+
+ '<div class="full"><button class="btn" type="submit">Submit listing</button></div></form>'+doneCard('market')+'</div>'+
+ '<div class="card sage"><h3>Lead generation that costs nothing</h3><ul class="list"><li>Complete free profiles on Bornbir and BeHerVillage</li><li>Ask Serenity Birth Center and nearby OB/GYN practices about referral partnerships</li><li>Publish the Professional Passport and article markup on the site so search and AI assistants can read it</li><li>Ask every happy client for a Google review, then add the link on Reviews and Trust</li></ul></div>';
+};
+V.passport=function(){
+ var p=S.pass,o=p.out;
+ var inp=function(id,l,t,v){return '<label>'+l+'<input id="'+id+'"'+(t?' type="'+t+'"':'')+(v?' value="'+esc(v)+'"':'')+'></label>'};
+ var creds=[0,1,2].map(function(i){return '<div class="full row" style="gap:8px;flex-wrap:wrap">'+inp('pp-ct'+i,'Credential '+(i+1))+inp('pp-cb'+i,'Issued by')+inp('pp-ci'+i,'ID or number (optional)')+inp('pp-cy'+i,'Year')+'</div>'}).join('');
+ return sec('Professional Passport','A free profile for birth professionals. It is signed with a key that is created in your browser, and it is formatted so search engines and AI assistants can read it.')+
+ '<div class="notice warn"><b>What this proves.</b> A valid signature shows that the profile has not been changed since it was signed by whoever holds the key. It does not prove the credentials are real. Every credential is labelled self-asserted until the certifying body confirms it.</div>'+
+ '<div class="card"><h3>Create a profile</h3><form class="form" data-f="passport">'+
+ inp('pp-name','Full name')+'<label>Profession<select id="pp-role">'+PROF.map(function(r){return '<option>'+r+'</option>'}).join('')+'</select></label>'+
+ inp('pp-org','Business or organization')+inp('pp-city','City and state')+inp('pp-url','Website (https://)')+
+ '<label class="full">Profile is for<select id="pp-for"><option value="self">Myself</option><option value="other">Another professional, with their permission</option></select></label>'+
+ '<div class="full"><b>Credentials</b><p class="muted">Only include what you are happy to publish. Never enter a Social Security number or financial details.</p></div>'+creds+
+ '<label class="full" style="flex-direction:row;gap:8px;align-items:flex-start;font-weight:500"><input id="pp-ok" type="checkbox" required style="width:auto;margin-top:4px">These details are accurate, and I am this person or have their written permission.</label>'+
+ '<div class="full"><button class="btn" type="submit">Create signed profile</button></div></form>'+(p.err?'<p class="notice warn">'+esc(p.err)+'</p>':'')+'</div>'+
+ (o?'<div class="card sage"><h3>Your signed profile</h3><div class="badge"><b>SHA-256</b><code>'+esc(o.hash)+'</code></div><p class="muted">Profile ID: '+esc(o.id)+'</p>'+
+ '<div class="row"><button class="btn" data-a="ppdl" data-v="bundle" type="button">Download profile file</button><button class="btn ghost" data-a="ppdl" data-v="key" type="button">Download private key</button></div><p class="muted" id="pp-msg"></p>'+
+ '<div class="notice warn">The private key proves you control this profile. Keep it somewhere safe and never share it. If you lose it, you can make a new profile but not update this one. The public profile file is safe to share.</div>'+
+ '<details><summary><b>Signed profile (public)</b></summary><textarea readonly id="pp-bundle" style="min-height:180px;font-family:ui-monospace,monospace;font-size:.78rem">'+esc(o.bundle)+'</textarea></details>'+
+ '<details><summary><b>Markup for your website so search and AI assistants can read it</b></summary><p class="muted">Paste inside a script tag of type application/ld+json on your profile page.</p><textarea readonly style="min-height:160px;font-family:ui-monospace,monospace;font-size:.78rem">'+esc(o.ld)+'</textarea></details>'+
+ '<details><summary><b>Private key (keep secret)</b></summary><textarea readonly style="min-height:100px;font-family:ui-monospace,monospace;font-size:.78rem">'+esc(o.key)+'</textarea></details></div>':'')+
+ '<div class="card"><h3>Verify a profile</h3><p class="muted">Paste a signed profile file to check that it is unchanged.</p><label>Signed profile<textarea id="pp-ver" style="min-height:120px;font-family:ui-monospace,monospace;font-size:.78rem"></textarea></label><div class="row"><button class="btn" data-a="ppver" type="button">Check signature</button></div><p id="pp-vres" class="notice" style="display:none"></p></div>'+
+ '<div class="card"><h3>Sealed record log</h3><p class="muted">Each record is hashed together with the one before it, so changing any past entry breaks every entry after it. Creating a profile adds a record automatically. The log is stored in this browser only. Export it to keep a copy.</p><form class="form" data-f="seal"><label>Type<select id="vt"><option>Credential</option><option>Profile</option><option>Consultation</option><option>Note</option></select></label><label>Reference<input id="vr" placeholder="Name or ID"></label><label class="full">Summary<input id="vs" maxlength="200" placeholder="What is being sealed. No health details."></label><div class="full row"><button class="btn" type="submit">Seal record</button><button class="btn ghost" data-a="vver" type="button">Verify chain</button><button class="btn ghost" data-a="vdl" type="button">Export log</button></div></form><p class="muted" id="vmsg"></p>'+
+ (S.vault.length?'<div class="scroller"><table><thead><tr><th>ID</th><th>Type</th><th>Reference</th><th>Time</th><th>Hash</th><th>Check</th></tr></thead><tbody>'+S.vault.map(function(r,i){var c=S.vres&&S.vres[i];return '<tr><td>'+esc(r.id)+'</td><td>'+esc(r.type)+'</td><td>'+esc(r.ref)+'</td><td>'+esc(r.at.slice(0,16).replace('T',' '))+'</td><td><code>'+esc(r.hash.slice(0,12))+'</code></td><td>'+(c?(c.digest&&c.chain?'OK':'BROKEN'):'')+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="muted">No records yet.</p>')+'</div>'+
+ '<div class="card sand"><h3>Putting a fingerprint on a ledger</h3><p>Anyone can anchor the profile hash on a public blockchain so there is a timestamp nobody can rewrite. Only the hash goes on the ledger, never your details. This app does not send transactions, and no contract is deployed. The reference contract below is for a developer to review and deploy.</p><details><summary><b>Reference contract (not deployed)</b></summary><textarea readonly style="min-height:220px;font-family:ui-monospace,monospace;font-size:.78rem">'+esc(ANCHOR_SOL)+'</textarea></details><p class="muted">A shared public directory of profiles needs a place to host them. Until one is set up, each professional keeps and publishes their own file.</p></div>';
+};
+var PF=[['email','Company email','email','name@mommamindframe.com'],['phone','Business phone','tel',''],['website','Website address','url','https://mommamindframe.com'],['instagram','Instagram link','url','https://instagram.com/'],['facebook','Facebook link','url','https://facebook.com/'],['zoom','Zoom meeting link for consultations','url','https://'],['honeybook','HoneyBook form or scheduler link','url','https://'],['endpoint','Lead webhook address (HoneyBook or Zapier)','url','https://']];
+function okUrl(u){return /^https:\/\/[^\s<>"']+$/i.test(String(u||''))}
+function setupItems(){var p=S.prof;return [['Company email',!!p.email,'Enter below'],['Business phone',!!p.phone,'Enter below'],['Logo',!!p.logoId,'Upload below'],['Bio',!!p.bio,'Enter below'],['Credentials',!!p.creds,'Enter below'],['Website address',!!p.website,'Enter below'],['Google Business Profile link',!!S.trust.gbp,'Add on Growth, Reviews & Trust'],['Zoom or HoneyBook link',!!(p.zoom||p.honeybook),'Enter below'],['Lead webhook address',!!p.endpoint,'Enter below'],['Social link',!!(p.instagram||p.facebook),'Enter below']]}
+function applyProfile(){
+ var p=S.prof,slot=document.querySelector('.logo-slot');
+ if(slot){if(p.logoId&&/^[\w-]+$/.test(p.logoId)){slot.style.border='0';slot.style.padding='0';slot.innerHTML='<img src="/_blob/'+p.logoId+'" alt="Momma Mindframe logo" style="max-height:48px;max-width:190px;display:block">'}}
+ var f=$('#ft-contact');if(f)f.textContent=[p.email,p.phone].filter(Boolean).join(' \u00b7 ');
+ if(okUrl(p.endpoint))CONFIG.endpoint=p.endpoint;
+ var ld=document.getElementById('ld-dyn');if(!ld){ld=document.createElement('script');ld.type='application/ld+json';ld.id='ld-dyn';document.head.appendChild(ld)}
+ var same=[p.instagram,p.facebook,S.trust.gbp,S.trust.maps].filter(okUrl);
+ var o={'@context':'https://schema.org','@type':'ProfessionalService','name':'Momma Mindframe'};if(p.email)o.email=p.email;if(p.phone)o.telephone=p.phone;if(okUrl(p.website))o.url=p.website;if(same.length)o.sameAs=same;
+ ld.textContent=JSON.stringify(o).replace(/</g,'\\u003c')}
+V.setup=function(){
+ var p=S.prof,it=setupItems(),done=it.filter(function(x){return x[1]}).length;
+ var who=S.admin?'You are signed in with edit access. Changes save to the app and stay there.':'You are viewing without edit access. Only the owner and editors can change these details.';
+ var fld=PF.map(function(f){return '<label>'+f[1]+'<input id="su-'+f[0]+'" type="'+f[2]+'" placeholder="'+esc(f[3])+'" value="'+esc(p[f[0]]||'')+'"'+(S.admin?'':' disabled')+'></label>'}).join('');
+ return sec('Owner setup','Everything Antoinnette needs to add, in one place. Add it once and the app uses it on every page.')+
+ '<div class="card sage"><h3>'+done+' of '+it.length+' ready</h3><ul class="list">'+it.map(function(x){return '<li><span>'+(x[1]?'\u2713 ':'\u25cb ')+esc(x[0])+'</span><span class="muted">'+(x[1]?'Done':esc(x[2]))+'</span></li>'}).join('')+'</ul></div>'+
+ '<div class="card"><h3>Sign in</h3><p>'+who+'</p><p class="muted">Sign-in uses your Claude account. Families do not need an account to browse or send a request. Signing in with Google is not available inside this app. It needs a separate website with its own login service, which is a later step once the site has a home on its own domain.</p></div>'+
+ '<div class="card"><h3>Logo</h3>'+(p.logoId?'<p><img src="/_blob/'+esc(p.logoId)+'" alt="Current logo" style="max-height:80px;max-width:100%"></p>':'<p class="muted">No logo yet.</p>')+(S.admin?'<label>Choose the logo file (PNG, JPG, SVG or WebP)<input id="su-logo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp"></label><div class="row"><button class="btn" data-a="logoup" type="button">Upload logo</button></div>':'')+'<p class="muted" id="su-lmsg"></p></div>'+
+ '<div class="card"><h3>Business details</h3><form class="form" data-f="setup">'+fld+
+ '<label class="full">Bio<textarea id="su-bio" maxlength="1200"'+(S.admin?'':' disabled')+'>'+esc(p.bio||'')+'</textarea></label>'+
+ '<label class="full">Credentials, one per line<textarea id="su-creds" maxlength="800"'+(S.admin?'':' disabled')+'>'+esc(p.creds||'')+'</textarea></label>'+
+ (S.admin?'<div class="full row"><button class="btn" type="submit">Save details</button></div>':'')+'</form><p class="muted" id="su-msg"></p></div>'+
+ '<div class="notice warn">Only enter credentials that are real and current. The Reviews and Trust page holds the Google Business Profile link and real reviews.</div>';
+};
+function saveProf(n,id,ok){if(!DB){S.prof=n;applyProfile();render();return Promise.resolve(msg(id,'Saved for this session only.'))}return DB.doc('settings/profile').set(n).then(function(){msg(id,ok)},function(){msg(id,'Could not save. Sign in with edit access.')})}
+V.roadmap=function(){
+ var ph=[['Prototype (this build)','Brand palette, all six experiences, five signature features, booking flow, permissions demo, scripted companion, lead intake through two doors, team-only lead bank with CSV in and out, reviews and trust section, growth studio, research journal with cited drafts',1],['Phase 1 build','Accounts and circle invites, Zoom link per booking, real audio recording and storage for Baby Voice Legacy, live AI companion with guardrails, yoga library hosting, public lead forms posting to a production endpoint',0],['Phase 2 growth layer','Facebook and Instagram lead capture, AI sales concierge with consultation booking, AI video advertising studio, SEO/AEO/GEO blog and research journal, SHA-256 verifiable business identity, HoneyBook CRM connection, custom domain and professional email',0]];
+ return sec('Build plan','Decisions made, what is built, and what we need from Antoinnette.')+
+ '<div class="grid">'+ph.map(function(p){return '<div class="card'+(p[2]?' sage':'')+'"><span class="tag'+(p[2]?' dark':'')+'">'+(p[2]?'Built now':'Next')+'</span><h3>'+p[0]+'</h3><p class="muted">'+p[1]+'</p></div>'}).join('')+'</div>'+
+ '<div class="split"><div class="card sand"><h3>Decisions locked</h3><ul class="list"><li><span>Family video: Zoom link per booking first, provider replaceable, private rooms in phase 2</span></li><li><span>Daily experience: guided practice plus companion check-ins, milestones woven into the Journey</span></li><li><span>Lead innovation: Baby Voice Legacy</span></li></ul></div>'+
+ '<div class="card"><h3>Safety boundary</h3><p>No fetal heartbeat or vital-sign monitoring unless it is clinically validated, and no claim that the app can medically communicate with or assess the baby. The companion does not diagnose.</p></div></div>'+
+ '<div class="split"><div class="card"><h3>Needed from the client</h3><ul class="list"><li><span>Original logo files and brand assets</span></li><li><span>Antoinnette’s bio, photo, credentials</span></li><li><span>Pricing, availability, Zoom account</span></li><li><span>HoneyBook access, domain name</span></li><li><span>Google Business Profile link and links to real client reviews</span></li></ul></div>'+
+ '<div class="card"><h3>To confirm before launch</h3><ul class="list"><li><span>Legal review of how health-related data and audio recordings are stored and shared (including whether HIPAA applies)</span></li><li><span>Consent flow for family members who record</span></li><li><span>Clinical review of companion content by a qualified professional</span></li></ul></div></div>';
+};
+
+function render(){
+ var h=(location.hash||'#home').slice(1);if(!V[h])h='home';
+ stopTimers();
+ var lab={};NAV.forEach(function(n){lab[n[0]]=n[1]});
+ var g=GROUPS.filter(function(x){return x[1].indexOf(h)>=0})[0]||GROUPS[0];
+ $('#nav').innerHTML=GROUPS.map(function(x){var on=x===g;return '<a href="#'+x[1][0]+'"'+(on?' class="on" aria-current="true"':'')+'>'+x[0]+'</a>'}).join('');
+ $('#subnav').innerHTML=g[1].length>1?g[1].map(function(r){return '<a href="#'+r+'"'+(r===h?' class="on" aria-current="page"':'')+'>'+lab[r]+'</a>'}).join(''):'';
+ $('#main').innerHTML=V[h]();
+ if(h==='leads')drawLeads();if(h==='trust')drawTrust();
+ var c=$('#chat');if(c)c.scrollTop=c.scrollHeight;
+}
+var A={
+ svc:function(b){keepForm(function(){S.book.svc=b.dataset.v;render()})},
+ slot:function(b){keepForm(function(){S.book.slot=b.dataset.v;render()})},
+ bf:function(b){S.baby.f=b.dataset.v;render()},
+ play:function(b){b.textContent='Playing sample...';setTimeout(function(){b.textContent='Play'},1500)},
+ appr:function(b){var p=S.baby.pending.splice(+b.dataset.v,1)[0];S.baby.entries.push(p);render()},
+ decl:function(b){S.baby.pending.splice(+b.dataset.v,1);render()},
+ rec:function(b){
+  var B=S.baby;
+  if(B.rec===null){B.rec=0;b.textContent='Stop and save';timers.rec=setInterval(function(){B.rec++;var t=$('#bb-time');if(t)t.textContent=dur(B.rec)},1000)}
+  else{var title=$('#bb-title').value.trim()||'Untitled message';clearInterval(timers.rec);B.entries.push({m:$('#bb-m').value,type:$('#bb-t').value,title:title,by:'Mom',dur:Math.max(B.rec,1)});B.rec=null;B.f='All';render()}
+ },
+ breath:function(b){
+  if(timers.br){clearInterval(timers.br);delete timers.br;var c=$('#breath');c.className='breath';$('#bcue').textContent='Ready';b.textContent='Start';return}
+  var c=$('#breath'),q=$('#bcue'),inh=true;b.textContent='Stop';
+  function tick(){c.className='breath '+(inh?'in':'out');q.textContent=inh?'Breathe in':'Breathe out';inh=!inh;clearInterval(timers.br);timers.br=setTimeout(tick,inh?6000:4000)}
+  tick();timers.br=timers.br;
+ },
+ pp:function(b){S.pp[+b.dataset.v].d=b.checked},
+ bag:function(b){S.bag[+b.dataset.v][1]=b.checked?1:0},
+ role:function(b){S.members[+b.dataset.v].r=b.value},
+ claim:function(b){var n=prompt0();S.meals[+b.dataset.v].w=S.as;render()},
+ scn:function(b){S.sim={sc:b.dataset.v,step:0,pick:null,good:0};render()},
+ scx:function(){S.sim={sc:null,step:0,pick:null,good:0};render()},
+ pk:function(b){var sc=SIM.filter(function(x){return x.id===S.sim.sc})[0],i=+b.dataset.v;S.sim.pick=i;if(sc.steps[S.sim.step].o[i][2])S.sim.good++;render()},
+ nx:function(){S.sim.step++;S.sim.pick=null;render()},
+ mood:function(b){S.jr.mood=b.dataset.v;var t=$('#jr-t'),g=$('#jr-g'),tv=t.value,gv=g.value;render();$('#jr-t').value=tv;$('#jr-g').value=gv},
+ ask:function(b){chat(b.dataset.v)},
+ pq:function(b){S.pq=PQ[b.dataset.v];render()},
+ rem:function(b){S.remember=b.checked;render()}
+};
+function prompt0(){return 0}
+var GUARD='You are the Momma Mindframe companion for expecting families, working with a prenatal mindset coach and birth doula. Be warm and brief, under 120 words, plain text with no markdown. You are not a medical professional. Never diagnose, never interpret symptoms, never give medication doses, never claim to assess the baby, and never promise a birth outcome. If someone mentions bleeding, severe pain, reduced baby movement, fever, severe headache, vision changes, or thoughts of self-harm, tell them to call their provider or emergency services right now (911, or 988 in the US). Otherwise help with birth preparation, questions to ask a provider, mindset practices, and what a doula does, and suggest talking to their care team for anything medical.';
+function chat(t){
+ if(!t)return;S.chat.push({r:'me',t:t});var r=intent(t);
+ if(S.ai&&!r.u){var hist=S.chat.slice(-9,-1).map(function(m){return (m.r==='me'?'Parent: ':'Companion: ')+m.t}).join('\n');var slot={r:'ai',t:'Thinking...'};S.chat.push(slot);render();
+  S.ai(GUARD+'\n\nConversation so far:\n'+hist+'\n\nParent: '+t+'\n\nReply as the companion.').then(function(x){slot.t=(x&&x.text)||r.t;render()},function(){slot.t=r.t;slot.l=r.l;render()});return}
+ S.chat.push({r:'ai',t:r.t,l:r.l,u:r.u});render();
+ if(r.q){var c=document.querySelector('[data-a="pq"]');}
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||b.tagName==='SELECT'||(b.type==='checkbox'&&e.type==='click'&&false))return;if(b.type==='checkbox'||b.tagName==='SELECT')return;A[b.dataset.a]&&A[b.dataset.a](b,e)});
+document.addEventListener('change',function(e){var b=e.target;
+ if(b.dataset&&b.dataset.a&&(b.type==='checkbox'||b.tagName==='SELECT')){A[b.dataset.a](b,e)}
+ if(b.id==='viewas'){S.as=b.value;render()}
+});
+document.addEventListener('input',function(e){if(e.target.id==='wk'){S.week=+e.target.value;var l=$('#wkl');if(l)l.textContent='Week '+S.week}});
+document.addEventListener('change',function(e){if(e.target.id==='wk'){render()}});
+var F={
+ book:function(){S.book.done={svc:SERVICES.filter(function(s){return s.id===S.book.svc})[0].n,slot:S.book.slot||'Time to be confirmed',name:$('#bk-name').value};render()},
+ baby:function(){},
+ appt:function(){S.appts.push({t:$('#ap-t').value,d:new Date($('#ap-d').value+'T00:00:00')});render()},
+ moment:function(){S.moments.push({w:S.week,t:$('#mo-t').value});render()},
+ pref:function(){var v=$('#pf-t').value.trim();if(v)S.prefs.push(v);render()},
+ inv:function(){S.members.push({n:$('#iv-n').value,r:$('#iv-r').value});render()},
+ upd:function(){var to=[].slice.call(document.querySelectorAll('#up-to input:checked')).map(function(i){return i.value});S.updates.unshift({t:$('#up-t').value,to:to.length?to:['No one yet']});render()},
+ contact:function(){S.contacts.push({n:$('#ct-n').value,r:$('#ct-r').value||'Contact',p:$('#ct-p').value||'No number'});render()},
+ jr:function(){S.jr.entries.push({mood:S.jr.mood,t:$('#jr-t').value,g:$('#jr-g').value,a:$('#jr-a').value,when:new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})});S.jr.mood=null;render()},
+ chat:function(){var i=$('#ch-t'),v=i.value.trim();i.value='';chat(v)},
+ goal:function(){var v=$('#gl-t').value.trim();if(v)S.goals.push(v);render()}
+};
+document.addEventListener('submit',function(e){var f=e.target.dataset.f;if(!f)return;e.preventDefault();F[f]&&F[f]()});
+/* ===== lead engine ===== */
+var DB=null,DL=null;
+S.admin=false;S.gr={utmBase:'',utmSrc:'instagram',utmCamp:'',chat:[{r:'ai',t:'Welcome. I can tell you about Antoinnette\u2019s services and help you request a consultation. What would you like to know?'}],ad:'',adAud:'',adAng:'',idName:'',idOwner:'',idDom:'',idLic:'',hash:''};S.leads=[];S.lstate='idle';S.lf={q:'',door:'',cat:'',mkt:'',prio:''};S.trust={gbp:'',maps:''};S.reviews=[];S.done=null;S.rmArm=null;S.mkf='all';S.pfc='Las Vegas NV';S.prof={};S.ai=null;S.vault=loadVault();S.vres=null;S.market=[];S.mj=[];S.pass={err:'',out:null};
+var COLS=['Contact Name','Business','Category','Phone','Email','Website','City','Market','Fit Type','Why It Fits / Notes','Source'];
+var KEYS=['contact','business','category','phone','email','website','city','market','fitType','notes','source'];
+var MARKETS=['Las Vegas','Phoenix AZ','Utah','California','Online','Other'];
+var PCATS=['OB/GYN practice','Clinic','Nurse / nurse-midwife','Midwife practice','Birth center / hospital','Premium partner','Other'];
+var PFITS=['Refer clients to Antoinnette','Collaborate on classes or events','Receive referrals from Antoinnette','Premium partnership','Other'];
+var INVEST=[['','Prefer to discuss'],['lt2500','Under $2,500'],['2500','$2,500 to $4,999'],['5000','$5,000 to $9,999'],['10000','$10,000 or more']];
+var PRIOLBL={A:'A',B:'B',C:'C',U:'Unscored',P:'Partner'};
+function prioOf(v){return v==='5000'||v==='10000'?'A':v==='2500'?'B':v==='lt2500'?'C':'U'}
+var CONFIG={endpoint:''};
+var CQ=[['What is a doula?','A doula gives non-medical emotional, physical and informational support during pregnancy, birth and the early weeks after. She works alongside your medical team and does not replace it.'],['What is prenatal mindset coaching?','One-to-one sessions that build confidence, clarify what you want from your birth, and prepare you and your partner to speak up for it.'],['Can my family be included?','Yes. Your partner and family can join sessions, classes and your Support Network, and you choose what each person sees.'],['How do I start?','Request a private consultation. Antoinnette will reach out to talk through your goals and the support that fits.']];
+var BLOG=[['What does a birth doula do, and how is it different from a midwife?','Direct definition, role boundaries, when to hire one'],['How to talk with your provider about your birth preferences','BRAIN questions, a one-page preference template'],['How can my partner support me in labor?','Practical support roles, what to practice beforehand'],['Preparing your family for the first weeks after birth','Meal calendar, visitor boundaries, who does what']];
+function cur(){return (location.hash||'#home').slice(1)}
+function msg(id,t){var e=$('#'+id);if(e)e.textContent=t}
+function isHttps(u){return /^https:\/\//i.test(String(u||''))}
+function linkOf(v){v=String(v||'').trim();if(isHttps(v))return v;if(/^http:\/\/\S+$/i.test(v))return 'https://'+v.slice(7);if(/^[a-z0-9][a-z0-9.\-]*\.[a-z]{2,}(\/\S*)?$/i.test(v))return 'https://'+v;return ''}
+function keepForm(fn){var vals={};document.querySelectorAll('#main input[id],#main select[id],#main textarea[id]').forEach(function(el){if(el.type!=='file')vals[el.id]=el.type==='checkbox'?el.checked:el.value});fn();Object.keys(vals).forEach(function(id){var el=document.getElementById(id);if(el){if(el.type==='checkbox')el.checked=vals[id];else el.value=vals[id]}})}
+function normLead(o){var l={};KEYS.forEach(function(k){l[k]=String(o[k]==null?'':o[k]).trim()});l.door=o.door||(l.business&&!/expecting/i.test(l.category)?'partner':'mom');l.prio=o.prio||(l.door==='mom'?'U':'P');l.created=o.created||new Date().toISOString();return l}
+function csvCell(v){v=String(v==null?'':v);if(/^([=@\t\r]|[+\-](?![\d\s().\-]))/.test(v))v="'"+v;return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function toCSV(rows){return [COLS.map(csvCell).join(',')].concat(rows.map(function(r){return KEYS.map(function(k){return csvCell(r[k])}).join(',')})).join('\r\n')+'\r\n'}
+function parseCSV(t){var rows=[],row=[],f='',q=false,i=0;t=t.replace(/^﻿/,'');for(;i<t.length;i++){var c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);f='';if(row.length>1||row[0]!=='')rows.push(row);row=[]}else f+=c}row.push(f);if(row.length>1||row[0]!=='')rows.push(row);return rows}
+function importCSV(text){
+ var rows=parseCSV(text);if(rows.length<2)return {err:'No data rows found. The first row must be the header.'};
+ var norm=function(s){return s.toLowerCase().replace(/[^a-z0-9]/g,'')};
+ var alias={contactname:'contact',contact:'contact',name:'contact',business:'business',category:'category',phone:'phone',email:'email',website:'website',city:'city',market:'market',fittype:'fitType',whyitfitsnotes:'notes',whyitfits:'notes',notes:'notes',source:'source'};
+ var map=rows[0].map(function(h){return alias[norm(h)]||null});
+ if(map.indexOf('contact')<0&&map.indexOf('business')<0)return {err:'Header row not recognised. Expected: '+COLS.join(', ')};
+ var out=[];rows.slice(1).forEach(function(r){var o={};map.forEach(function(k,i){if(k)o[k]=r[i]});if(!o.source)o.source='CSV import';var l=normLead(o);if(l.contact||l.business)out.push(l)});
+ return {rows:out.slice(0,300),total:out.length};
+}
+function dk(l){return (l.email||'').toLowerCase()||((l.contact||'')+'|'+(l.business||'')).toLowerCase()}
+function addLead(l){
+ l=normLead(l);
+ if(DB&&S.admin)return DB.collection('leads').add(l).then(function(){return 'saved'},function(){return 'error'});
+ if(S.admin){S.leads.unshift(Object.assign({id:'local'+Date.now()+Math.random()},l));return Promise.resolve('local')}
+ return Promise.resolve('demo');
+}
+function postLead(l){var r=normLead(l),body={};COLS.forEach(function(c,i){body[c]=r[KEYS[i]]});
+ return fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(x){return x.ok?'sent':'error'},function(){return 'error'})}
+function submitLead(l,door){(CONFIG.endpoint&&isHttps(CONFIG.endpoint)?postLead(l):addLead(l)).then(function(st){S.done={door:door,st:st,rec:normLead(l)};render();var d=$('#done');if(d&&d.scrollIntoView)d.scrollIntoView({block:'center'})})}
+function doneCard(door){var d=S.done;if(!d||d.door!==door)return '';
+ var head={saved:'Saved to the lead bank.',sent:'Thank you. Your request has been received and Antoinnette will be in touch.',local:'Added for this session only. Saved data is not available in this view.',error:'This lead could not be saved. Please try again.',demo:'Preview only. Nothing is sent or stored from this public preview.'}[d.st];
+ var tail=d.st==='sent'?'':door==='mom'?'In the live build this also creates your Zoom link and sends a confirmation.':'In the live build this posts to HoneyBook as a new lead.';
+ return '<div class="notice" id="done"><b>'+head+'</b><br>'+(d.st==='demo'?'This is the record that would be created, in CRM column order. ':'')+tail+'<div class="scroller" style="margin-top:8px"><table><tbody>'+COLS.map(function(c,i){return '<tr><th>'+c+'</th><td>'+esc(d.rec[KEYS[i]])+'</td></tr>'}).join('')+'</tbody></table></div></div>'}
+function filtered(){var f=S.lf,q=f.q.toLowerCase();return S.leads.filter(function(l){return (!f.door||l.door===f.door)&&(!f.cat||l.category===f.cat)&&(!f.mkt||l.market===f.mkt)&&(!f.prio||l.prio===f.prio)&&(!q||KEYS.some(function(k){return String(l[k]).toLowerCase().indexOf(q)>=0}))}).sort(function(a,b){var o={A:0,B:1,P:2,C:3,U:4};return ((o[a.prio]==null?5:o[a.prio])-(o[b.prio]==null?5:o[b.prio]))||String(b.created).localeCompare(String(a.created))})}
+function fillSel(id,opts,val){var el=$('#'+id);if(!el)return;var sig=opts.map(function(o){return o[0]}).join('|');if(el.dataset.sig!==sig){el.innerHTML=opts.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>'}).join('');el.dataset.sig=sig}el.value=val}
+function uniq(arr){return arr.filter(function(v,i){return v&&arr.indexOf(v)===i})}
+function missingOf(l){var m=[];if(!(l.email||l.phone))m.push('contact');if(!l.notes)m.push('reason');if(!l.source)m.push('source');return m}
+function drawLeads(){
+ var el=$('#lb-body');if(!el)return;
+ var cats=uniq(['Expecting parent'].concat(PCATS,S.leads.map(function(l){return l.category}))),mkts=uniq(MARKETS.concat(S.leads.map(function(l){return l.market})));
+ fillSel('lb-cat',[['','All']].concat(cats.map(function(c){return [c,c]})),S.lf.cat);
+ fillSel('lb-mkt',[['','All']].concat(mkts.map(function(c){return [c,c]})),S.lf.mkt);
+ fillSel('lb-prio',[['','All'],['A','A'],['B','B'],['C','C'],['U','Unscored'],['P','Partner']],S.lf.prio);
+ var rows=filtered(),n=function(fn){return S.leads.filter(fn).length};
+ var note=S.lstate==='loading'?'Loading saved leads...':S.lstate==='slow'?'Saved leads cannot be reached yet and this list may be out of date.':S.lstate==='error'?'Saved leads could not be loaded.':'';
+ var h='<div class="grid"><div class="card sand"><span class="muted">All leads</span><h2>'+S.leads.length+'</h2></div><div class="card sand"><span class="muted">Expecting mothers</span><h2>'+n(function(l){return l.door==='mom'})+'</h2></div><div class="card sand"><span class="muted">Partners</span><h2>'+n(function(l){return l.door==='partner'})+'</h2></div><div class="card sand"><span class="muted">Ready to contact</span><h2>'+n(function(l){return !missingOf(l).length})+'</h2></div><div class="card sand"><span class="muted">Missing contact</span><h2>'+n(function(l){return missingOf(l).indexOf('contact')>=0})+'</h2></div><div class="card sage"><span class="muted">Priority A</span><h2>'+n(function(l){return l.prio==='A'})+'</h2></div></div>';
+ h+='<div class="card">'+(note?'<div class="notice warn">'+note+'</div>':'')+'<b>'+rows.length+' of '+S.leads.length+' leads shown</b>';
+ if(!rows.length){h+='<p class="muted">'+(S.leads.length?'No leads match these filters.':'No leads yet. Consultation requests and partner inquiries will appear here as they arrive, and you can import a CSV below.')+'</p>'}
+ else{h+='<div class="scroller"><table class="wide"><thead><tr>'+COLS.map(function(c){return '<th>'+c+'</th>'}).join('')+'<th>Priority</th><th>Readiness</th><th></th></tr></thead><tbody>'+rows.map(function(l){
+  return '<tr>'+KEYS.map(function(k){var v=l[k];var u=(k==='website'||k==='source')?linkOf(v):'';return '<td'+(k==='notes'?' style="min-width:240px"':'')+'>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(String(v).replace(/^https?:\/\//,'').slice(0,48))+'</a>':esc(v))+'</td>'}).join('')+'<td><span class="tag'+(l.prio==='A'?' dark':'')+'">'+(PRIOLBL[l.prio]||'Unscored')+'</span></td><td>'+(missingOf(l).length?'Missing: '+missingOf(l).join(', '):'Ready')+'</td><td><button class="btn ghost" data-a="lrm" data-v="'+esc(l.id)+'">'+(S.rmArm===l.id?'Confirm remove':'Remove')+'</button></td></tr>'}).join('')+'</tbody></table></div>'}
+ el.innerHTML=h+'</div>';
+ var t=$('#lb-csv');if(t)t.value=toCSV(rows);
+}
+function drawTrust(){
+ var el=$('#rv-list');
+ if(el){var rs=S.reviews.slice().sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''))});
+  el.innerHTML=rs.length?'<ul class="list">'+rs.map(function(r){var n=Math.max(1,Math.min(5,+r.rating||5));return '<li style="flex-direction:column;align-items:flex-start"><span class="tag" role="img" aria-label="'+n+' out of 5 stars">'+'★'.repeat(n)+'</span><span>'+esc(r.text)+'</span><span class="muted">'+esc(r.name)+(r.date?' · '+esc(r.date):'')+(isHttps(r.url)?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">View on Google</a>':'')+'</span>'+(S.admin?'<button class="btn ghost" data-a="rvdel" data-v="'+esc(r.id)+'">'+(S.rmArm===r.id?'Confirm remove':'Remove')+'</button>':'')+'</li>'}).join('')+'</ul>':'<div class="notice">Reviews from Antoinnette’s clients will appear here, taken from her Google Business Profile. None have been added yet, and none are invented.</div>'}
+ var g=$('#gb-body');
+ if(g){var t=S.trust,b='';if(isHttps(t.gbp))b+='<a class="btn" href="'+esc(t.gbp)+'" target="_blank" rel="noopener">See her Google Business Profile</a> ';if(isHttps(t.maps))b+='<a class="btn ghost" href="'+esc(t.maps)+'" target="_blank" rel="noopener">Open in Google Maps</a>';
+  g.innerHTML=b?'<div class="btns">'+b+'</div>':'<p class="muted">Her Google Business Profile and Maps links will appear here once they are added.</p>'}
+}
+function refresh(v){if(cur()===v){if(v==='leads')drawLeads();else if(v==='trust')drawTrust();else if(v==='market'&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))render()}}
+Object.assign(A,{
+ utm:function(){S.gr.utmBase=$('#ut-base').value.trim();S.gr.utmSrc=$('#ut-src').value;S.gr.utmCamp=$('#ut-camp').value.trim();render()},
+ cq:function(b){var q=CQ[+b.dataset.v];S.gr.chat.push({r:'me',t:q[0]},{r:'ai',t:q[1]});render()},
+ ad:function(){var g=S.gr;g.adAud=$('#ad-aud').value;g.adAng=$('#ad-ang').value;var hook={'Trust yourself: mindset and confidence':'You already know more than you think.','Your whole circle, included':'Your birth is yours. Your people can be part of it.','A keepsake: Baby Voice Legacy':'Your voice is the first one they know.'}[g.adAng];
+  g.ad='AUDIENCE: '+g.adAud+'\nANGLE: '+g.adAng+'\nLENGTH: 30 seconds, vertical 9:16\n\nSHOT LIST\n1. (0-4s) Close on hands resting on a pregnant belly, warm natural light\n2. (4-12s) Antoinnette in conversation with a couple, unhurried\n3. (12-22s) Family gathered around a phone, smiling at a voice message\n4. (22-30s) Antoinnette to camera, logo and \"Private consultations\" end card\n\nVOICEOVER\n'+hook+'\nPrenatal mindset coaching and birth doula support, with your whole circle beside you.\n\nON-SCREEN LINE\n'+QUOTE+'\n\nCALL TO ACTION\nRequest a private consultation.\n\nRULES CHECKED\nNo discounts or price claims. No medical claims. No testimonials unless they are real and approved. Use only footage Antoinnette owns or has permission to use.';render()},
+ hash:function(){var g=S.gr;g.idName=$('#id-name').value.trim();g.idOwner=$('#id-owner').value.trim();g.idDom=$('#id-dom').value.trim();g.idLic=$('#id-lic').value.trim();
+  if(!(window.crypto&&crypto.subtle))return;var txt=['name='+g.idName,'owner='+g.idOwner,'domain='+g.idDom.toLowerCase(),'credentials='+g.idLic].join('\n');
+  crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt)).then(function(b){g.hash=Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('');keepForm(render)})},
+ vver:function(){checkChain(S.vault).then(function(r){S.vres=r;var bad=r.filter(function(x){return !(x.digest&&x.chain)}).length;render();msg('vmsg',S.vault.length?(bad?bad+' record(s) failed the check.':'All '+r.length+' records check out.'):'Nothing to check yet.')})},
+ vdl:function(){var t=JSON.stringify(S.vault,null,2);if(DL)DL.save({filename:'sealed-record-log.json',data:t}).then(function(){msg('vmsg','Saved.')},function(e){if(e&&e.code==='declined')return;msg('vmsg','This view cannot save files.')});else msg('vmsg','This view cannot save files.')},
+ aion:function(){if(!(window.claude&&claude.use))return msg('ai-msg','Live AI is not available in this view.');claude.use('sample').then(function(sm){if(!sm)return msg('ai-msg','Live AI is not available in this view.');S.ai=sm;render()},function(){msg('ai-msg','Live AI is not available in this view.')})},
+ aioff:function(){S.ai=null;render()},
+ logoup:function(){var f=($('#su-logo')||{}).files&&$('#su-logo').files[0];if(!f)return msg('su-lmsg','Choose a file first.');if(f.size>3*1024*1024)return msg('su-lmsg','Use a file under 3 MB.');
+  if(!(window.claude&&claude.use))return msg('su-lmsg','Uploads are not available in this view.');
+  claude.use('assets').then(function(a){if(!a)return msg('su-lmsg','Uploads are not available in this view.');return a.upload(f).then(function(r){var n=Object.assign({},S.prof,{logoId:r.id});return saveProf(n,'su-lmsg','Logo saved.')})}).catch(function(){msg('su-lmsg','The logo could not be uploaded.')})},
+ pfc:function(){S.pfc=($('#pf-city').value.trim()||'Las Vegas NV').slice(0,60);keepForm(render)},
+ mkf:function(b){S.mkf=b.dataset.v;render()},
+ ppdl:function(b){var o=S.pass.out;if(!o)return;var isKey=b.dataset.v==='key';var name=(isKey?'private-key-':'profile-')+o.id.slice(-8)+'.json';
+  if(DL){DL.save({filename:name,data:isKey?o.key:o.bundle}).then(function(){msg('pp-msg','Saved.')},function(e){if(e&&e.code==='declined')return;msg('pp-msg','This view cannot save files. Copy the text below instead.')})}else msg('pp-msg','This view cannot save files. Copy the text below instead.')},
+ ppver:function(){var out=$('#pp-vres');out.style.display='block';var say=function(t,ok){out.textContent=t;out.className='notice'+(ok?'':' warn')};
+  var d;try{d=JSON.parse($('#pp-ver').value)}catch(e){return say('That is not a valid profile file.',false)}
+  var pr=d&&d.proof;if(!pr||!pr.publicKeyJwk||!pr.signature)return say('This file has no signature.',false);
+  var doc=Object.assign({},d);delete doc.proof;var text=canon(doc);
+  sha(text).then(function(h){if(h!==pr.docSha256)return say('The hash does not match. The profile was changed after it was signed.',false);
+   return crypto.subtle.importKey('jwk',pr.publicKeyJwk,{name:'ECDSA',namedCurve:'P-256'},false,['verify']).then(function(k){return crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,unb64u(pr.signature),new TextEncoder().encode(text))}).then(function(ok){say(ok?'Signature valid. The profile is unchanged since it was signed. This does not confirm the credentials are real.':'The signature is not valid.',ok)})}).catch(function(){say('This file could not be checked.',false)})},
+ lexp:function(){var csv=toCSV(filtered());if(DL){DL.save({filename:'momma-mindframe-leads-'+new Date().toISOString().slice(0,10)+'.csv',data:csv}).then(function(){msg('lb-msg','Export ready.')},function(e){if(e&&e.code==='declined')return;msg('lb-msg','This view cannot save files. Use Copy CSV instead.')})}else A.lcopy()},
+ lcopy:function(){var csv=toCSV(filtered());(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(csv):Promise.reject()).then(function(){msg('lb-msg','CSV copied.')},function(){var t=$('#lb-csv');if(t){t.parentNode.open=true;t.focus();t.select();msg('lb-msg','Copy the selected text below.')}})},
+ lrm:function(b){var id=b.dataset.v;if(S.rmArm!==id){S.rmArm=id;drawLeads();return}S.rmArm=null;if(DB&&id.indexOf('local')!==0)DB.doc('leads/'+id).delete().then(function(){msg('lb-msg','Lead removed.')},function(){msg('lb-msg','Could not remove that lead.')});else{S.leads=S.leads.filter(function(l){return l.id!==id});drawLeads()}},
+ limp:function(){var t=$('#imp-text').value;if(!t.trim())return msg('imp-msg','Paste CSV text or choose a file first.');var r=importCSV(t);if(r.err)return msg('imp-msg',r.err);
+  var have={};S.leads.forEach(function(l){have[dk(l)]=1});var fresh=r.rows.filter(function(l){var k=dk(l);if(have[k])return false;have[k]=1;return true});
+  var i=0,ok=0,fail=0;msg('imp-msg','Importing '+fresh.length+' leads...');
+  (function next(){if(i>=fresh.length){msg('imp-msg','Imported '+ok+'. Skipped '+(r.total-fresh.length)+' (duplicates or past the 300-row limit).'+(fail?' '+fail+' failed.':''));$('#imp-text').value='';drawLeads();return}
+   addLead(fresh[i++]).then(function(s){if(s==='error')fail++;else ok++;next()})})();
+ },
+ rvdel:function(b){var id=b.dataset.v;if(S.rmArm!==id){S.rmArm=id;drawTrust();return}S.rmArm=null;if(DB&&id.indexOf('local')!==0)DB.doc('reviews/'+id).delete();else{S.reviews=S.reviews.filter(function(r){return r.id!==id});drawTrust()}}
+});
+Object.assign(F,{
+ book:function(){var b=S.book,svc=SERVICES.filter(function(s){return s.id===b.svc})[0].n,p=[],note=$('#bk-notes').value.trim(),due=$('#bk-due').value,iv=$('#bk-inv').value.trim();
+  if(note)p.push(note);p.push('Service: '+svc);if(b.slot)p.push('Requested time: '+b.slot);if(due)p.push('Due: '+due);if(iv)p.push('Invited: '+iv);
+  submitLead({contact:$('#bk-name').value,category:'Expecting parent',phone:$('#bk-phone').value,email:$('#bk-mail').value,city:$('#bk-city').value,market:$('#bk-mkt').value,fitType:'Client – '+svc,notes:p.join(' | '),source:'Website – consultation request',door:'mom',prio:prioOf($('#bk-inv-r').value)},'mom')},
+ partner:function(){submitLead({contact:$('#pt-name').value,business:$('#pt-biz').value,category:$('#pt-cat').value,phone:$('#pt-phone').value,email:$('#pt-mail').value,website:$('#pt-web').value,city:$('#pt-city').value,market:$('#pt-mkt').value,fitType:$('#pt-fit').value,notes:$('#pt-notes').value,source:'Website – partner inquiry',door:'partner',prio:'P'},'partner')},
+ concierge:function(){submitLead({contact:$('#cc-name').value,category:'Expecting parent',phone:$('#cc-phone').value,email:$('#cc-mail').value,city:$('#cc-city').value,market:$('#cc-mkt').value,fitType:'Client \u2013 concierge inquiry',notes:'Requested a consultation through the AI concierge',source:'Website \u2013 AI concierge',door:'mom',prio:'U'},'concierge')},
+ seal:function(){var ref=$('#vr').value.trim(),sm=$('#vs').value.trim();if(!ref||!sm)return msg('vmsg','Enter a reference and a summary.');addRec($('#vt').value,ref,sm).then(function(){S.vres=null;keepForm(render)})},
+ setup:function(){var n=Object.assign({},S.prof),bad='';PF.forEach(function(f){var v=($('#su-'+f[0])||{value:''}).value.trim();if(f[2]==='url'&&v&&!okUrl(v))bad=f[1]+' must start with https://';n[f[0]]=v});
+  if(bad)return msg('su-msg',bad);n.bio=$('#su-bio').value.trim();n.creds=$('#su-creds').value.trim();saveProf(n,'su-msg','Saved. The app now uses these details.')},
+ market:function(){submitLead({contact:$('#mk-name').value,category:$('#mk-kind').value,phone:$('#mk-phone').value,email:$('#mk-mail').value,city:$('#mk-city').value,market:$('#mk-mkt').value,fitType:'Open market listing',notes:$('#mk-note').value,source:'Website \u2013 open market',door:'partner',prio:'U'},'market')},
+ passport:function(){var p=S.pass,v=function(i){return ($('#'+i)||{value:''}).value.trim()};
+  if(!(window.crypto&&crypto.subtle)){p.err='This browser cannot create signing keys.';return render()}
+  var name=v('pp-name');if(!name){p.err='Enter a name.';return render()}
+  var url=v('pp-url');if(url&&!isHttps(url)){p.err='The website must start with https://';return render()}
+  p.err='';
+  var cr=[0,1,2].map(function(i){return {title:v('pp-ct'+i),by:v('pp-cb'+i),num:v('pp-ci'+i),yr:v('pp-cy'+i)}}).filter(function(c){return c.title});
+  var subj={type:'Person',name:name,jobTitle:v('pp-role'),worksFor:v('pp-org'),location:v('pp-city'),url:url,profileFor:v('pp-for'),hasCredential:cr.map(function(c){return {name:c.title,issuedBy:c.by,identifier:c.num,year:c.yr,status:'self-asserted'}})};
+  crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']).then(function(kp){
+   return Promise.all([crypto.subtle.exportKey('jwk',kp.publicKey),crypto.subtle.exportKey('jwk',kp.privateKey)]).then(function(ks){
+    return sha(canon(ks[0])).then(function(fp){
+     var id='urn:mindframe:profile:'+fp.slice(0,32);subj.id=id;
+     var doc={'@context':['https://www.w3.org/ns/credentials/v2'],type:['VerifiableCredential','ProfessionalProfile'],issuer:id,validFrom:new Date().toISOString(),credentialSubject:subj};
+     var text=canon(doc);
+     return sha(text).then(function(h){return crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},kp.privateKey,new TextEncoder().encode(text)).then(function(sig){
+      var signed=Object.assign({},doc,{proof:{type:'MindframeEcdsaP256Signature',created:doc.validFrom,publicKeyJwk:ks[0],docSha256:h,signature:b64u(sig)}});
+      var ld={'@context':'https://schema.org','@type':'Person',name:name,jobTitle:subj.jobTitle,url:url||undefined,address:subj.location?{'@type':'PostalAddress',addressLocality:subj.location}:undefined,worksFor:subj.worksFor?{'@type':'Organization',name:subj.worksFor}:undefined,hasCredential:cr.map(function(c){return {'@type':'EducationalOccupationalCredential',name:c.title,credentialCategory:'certification',recognizedBy:c.by?{'@type':'Organization',name:c.by}:undefined}}),identifier:{'@type':'PropertyValue',propertyID:'SHA-256',value:h}};
+      p.out={id:id,hash:h,bundle:JSON.stringify(signed,null,2),ld:JSON.stringify(ld,null,2),key:JSON.stringify(ks[1],null,2)};
+      return addRec('Profile',name,'SHA-256 '+h).then(function(){keepForm(render)})})})})})}).catch(function(){p.err='The profile could not be created in this browser.';render()})}
+ ,
+ mlead:function(){var o={contact:$('#ml-contact').value,business:$('#ml-business').value,category:$('#ml-category').value,phone:$('#ml-phone').value,email:$('#ml-email').value,website:$('#ml-website').value,city:$('#ml-city').value,market:$('#ml-market').value,fitType:$('#ml-fit').value,notes:$('#ml-notes').value,source:$('#ml-source').value||'Added by hand'};
+  addLead(o).then(function(s){if(s==='error')return msg('ml-msg','Could not save that lead.');document.querySelector('[data-f="mlead"]').reset();msg('ml-msg','Added.');drawLeads()})},
+ review:function(){var r={name:$('#rv-n').value.trim(),rating:+$('#rv-r').value,text:$('#rv-t').value.trim(),date:$('#rv-d').value,url:$('#rv-u').value.trim()};
+  if(!isHttps(r.url))return msg('rv-msg','Paste the link to the review on Google. It starts with https://');
+  var done=function(){document.querySelector('[data-f="review"]').reset();msg('rv-msg','Added.')};
+  if(DB)DB.collection('reviews').add(r).then(done,function(){msg('rv-msg','Could not save that review.')});else{r.id='local'+Date.now();S.reviews.push(r);drawTrust();done()}},
+ gbp:function(){var t={gbp:$('#gb-url').value.trim(),maps:$('#gm-url').value.trim()};
+  if((t.gbp&&!isHttps(t.gbp))||(t.maps&&!isHttps(t.maps)))return msg('gb-msg','Links must start with https://');
+  if(DB)DB.doc('settings/trust').set(t).then(function(){msg('gb-msg','Saved.')},function(){msg('gb-msg','Could not save.')});else{S.trust=t;drawTrust();msg('gb-msg','Saved for this session.')}}
+});
+document.addEventListener('input',function(e){var id=e.target.id;if(id==='lb-q'){S.lf.q=e.target.value;drawLeads()}});
+document.addEventListener('change',function(e){var id=e.target.id,m={'lb-door':'door','lb-cat':'cat','lb-mkt':'mkt','lb-prio':'prio'};
+ if(m[id]){S.lf[m[id]]=e.target.value;drawLeads()}
+ if(id==='imp-file'&&e.target.files[0]){var rd=new FileReader();rd.onload=function(){$('#imp-text').value=String(rd.result)};rd.readAsText(e.target.files[0])}});
+function wire(){
+ if(!DB)return;
+ DB.doc('settings/trust').onSnapshot(function(s){var d=s.exists?s.data():{};S.trust={gbp:d.gbp||'',maps:d.maps||''};applyProfile();refresh('trust')},function(){});
+ DB.collection('market').onSnapshot(function(s){S.market=s.docs.map(function(d){return d.data()}).filter(function(m){return m.approved===true});refresh('market')},function(){});
+ DB.doc('settings/profile').onSnapshot(function(s){S.prof=s.exists?s.data():{};applyProfile();var a=(document.activeElement||{}).tagName||'';if(cur()==='setup'&&!/INPUT|TEXTAREA/.test(a))render()},function(){});
+ DB.collection('reviews').onSnapshot(function(s){S.reviews=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});refresh('trust')},function(){});
+ if(S.admin){S.lstate='loading';var to=setTimeout(function(){if(S.lstate==='loading'){S.lstate='slow';refresh('leads')}},10000);
+  DB.collection('leads').onSnapshot(function(s){clearTimeout(to);S.lstate='ready';S.leads=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});refresh('leads')},function(){S.lstate='error';refresh('leads')})}
+}
+function loadMJ(){try{fetch('market.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).then(function(a){S.mj=(Array.isArray(a)?a:[]).filter(function(m){return m&&m.approved===true}).slice(0,100);if(cur()==='market')render()}).catch(function(){})}catch(e){}}
+function boot(){
+ loadMJ();
+ if(!(window.claude&&window.claude.use))return;
+ var g=function(n){return claude.use(n).catch(function(){return null})};
+ Promise.all([g('downloads'),g('user'),g('db')]).then(function(r){
+  DL=r[0];DB=r[2];var u=r[1];
+  return (u&&u.canEdit?u.canEdit():Promise.resolve(false)).then(function(a){S.admin=!!a;wire();if(cur()==='leads'||cur()==='trust')render()});
+ });
+}
+window.addEventListener('hashchange',function(){render();window.scrollTo(0,0)});
+render();
+applyProfile();
+boot();
+})();
+</script>

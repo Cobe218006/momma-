@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+
+# lead data stays out of git
+leads-batch-*.csv
+leads-seed*
+*.lead.csv
+img/
