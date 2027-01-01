@@ -11,16 +11,20 @@ W, H = 1080, 1920
 TEAL, SAND, BROWN, SAGE, WHITE = (0x34, 0x5D, 0x65), (0xD6, 0xBC, 0xAF), (0x53, 0x36, 0x2B), (0x9D, 0xB4, 0xB6), (255, 255, 255)
 SECONDS, FADE = 3.6, 0.5
 
-def font(name, size):
-    for d in ("/usr/share/fonts/truetype/dejavu/", "/usr/share/fonts/dejavu/"):
-        p = os.path.join(d, name)
-        if os.path.exists(p):
-            return ImageFont.truetype(p, size)
-    return ImageFont.load_default()
+FONT_DIRS = ["/usr/share/fonts/truetype/dejavu/", "/usr/share/fonts/dejavu/", "/System/Library/Fonts/Supplemental/",
+             "/Library/Fonts/", "/System/Library/Fonts/", "C:\\Windows\\Fonts\\"]
 
-SERIF = lambda s: font("DejaVuSerif-Bold.ttf", s)
-SANS = lambda s: font("DejaVuSans.ttf", s)
-SANSB = lambda s: font("DejaVuSans-Bold.ttf", s)
+def font(names, size):
+    for n in names:
+        for d in FONT_DIRS:
+            p = os.path.join(d, n)
+            if os.path.exists(p):
+                return ImageFont.truetype(p, size)
+    return ImageFont.load_default(size)
+
+SERIF = lambda s: font(["DejaVuSerif-Bold.ttf", "Georgia Bold.ttf", "georgiab.ttf"], s)
+SANS = lambda s: font(["DejaVuSans.ttf", "Arial.ttf", "arial.ttf"], s)
+SANSB = lambda s: font(["DejaVuSans-Bold.ttf", "Arial Bold.ttf", "arialbd.ttf"], s)
 
 def wrap(draw, text, fnt, width):
     words, lines, cur = text.split(), [], ""

@@ -8,6 +8,13 @@ Makes short vertical videos (1080 x 1920) about Antoinnette's services and the a
 3. When it finishes, open the run and download the **social-videos** file at the bottom. Unzip it.
 4. You get, for each topic: `name.mp4` (about 19 seconds), `name.txt` (caption and hashtags), and one `posting-queue.csv` that suggests a day and platform for every video.
 
+## Make them on a Mac (Intel or Apple silicon)
+1. Download the repo as a zip from GitHub (Code, then Download ZIP) and unzip it.
+2. In the folder `tools/social-videos`, double-click **install-mac.command**. If your Mac says it cannot open it, right-click the file, choose **Open**, then **Open** again.
+3. The first time, it offers to install Homebrew (a free installer from brew.sh), then ffmpeg and Python. It keeps Pillow in its own folder so nothing else on your Mac changes.
+4. When it finishes, the `out` folder opens with the videos, captions and posting calendar.
+I could not test this on a Mac, so if a step fails, copy the message it prints and ask for help.
+
 ## Change what the videos say
 Edit `topics.json`. Each post has a title, up to four points, a caption and hashtags. Keep it true and non-medical. No discounts, no prices, no reviews or outcome promises, and nothing about any one client. Run the workflow again.
 
