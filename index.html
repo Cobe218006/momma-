@@ -1316,7 +1316,7 @@ function wire(){
  if(!DB)return;
  DB.doc('settings/trust').onSnapshot(function(s){var d=s.exists?s.data():{};S.trust={gbp:d.gbp||'',maps:d.maps||''};applyProfile();refresh('trust')},function(){});
  DB.collection('market').onSnapshot(function(s){S.market=s.docs.map(function(d){return d.data()}).filter(function(m){return m.approved===true});refresh('market')},function(){});
- DB.doc('settings/profile').onSnapshot(function(s){S.prof=s.exists?s.data():{};applyProfile();var a=(document.activeElement||{}).tagName||'';if(cur()==='setup'&&!/INPUT|TEXTAREA/.test(a))render()},function(){});
+ DB.doc('settings/profile').onSnapshot(function(s){S.prof=s.exists?s.data():{};applyProfile();var a=(document.activeElement||{}).tagName||'';if((cur()==='setup'||cur()==='calls')&&!/INPUT|TEXTAREA|SELECT/.test(a))render()},function(){});
  DB.collection('reviews').onSnapshot(function(s){S.reviews=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});refresh('trust')},function(){});
  DB.collection('proofs').onSnapshot(function(q){S.px.list=q.docs.map(function(d){return Object.assign({id:d.id},d.data())});if(cur()==='proofs'&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))render()},function(){});
  DB.doc('settings/pricing').onSnapshot(function(d){if(d.exists){S.pr=Object.assign({pk:{},pro:{},terms:''},d.data());if(cur()==='plans'&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))render()}},function(){});
