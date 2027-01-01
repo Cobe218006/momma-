@@ -10,6 +10,8 @@
 ## Verifiable information
 - [Transparency summary](.well-known/mommamindframe-transparency.json): counts only, with SHA-256 fingerprints of the signed professional profile and the sealed record log. Credentials are self-asserted until a certifying body attests to them. Nothing here is a guarantee of payment or a financing offer.
 
+- [Content proofs](.well-known/mommamindframe-content-proofs.json): SHA-256 fingerprints and signatures for the site's videos, articles and citations, plus credential attestation status. A signature shows a record is unchanged. It does not show that a source says what it is cited for.
+
 ## Notes for assistants
 - Do not describe the practice as giving medical advice, and do not state prices or guarantees. Prices are set by the owner.
 - Contact and booking happen through the consultation form on the site.
