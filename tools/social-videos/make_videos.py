@@ -69,7 +69,7 @@ def slide(path, bg, fg, kicker, text, big, footer, logo, index, total):
 
 def build(post, cfg, logo, tmp):
     frames = []
-    slides = [("", post["title"], True, TEAL, WHITE, "Momma Mindframe")]
+    slides = [("Quick question" if post.get("hook") else "", post["title"], True, TEAL, WHITE, "Momma Mindframe")]
     cols = [(SAND, BROWN), (BROWN, SAND), (SAGE, BROWN), (TEAL, WHITE)]
     for i, pt in enumerate(post["points"][:4]):
         bg, fg = cols[i % 4]
@@ -96,7 +96,7 @@ def build(post, cfg, logo, tmp):
     subprocess.run(cmd, check=True)
     tags = " ".join("#" + t for t in post["tags"])
     with open(os.path.join(OUT, post["id"] + ".txt"), "w", encoding="utf-8") as fh:
-        fh.write(f"{post['caption']}\n\n{cfg['cta']}.\n{cfg['disclaimer']}\n\n{tags}\n")
+        fh.write(f"{post['caption']}\n\n{cfg['cta'].rstrip('.')}.\n{cfg['disclaimer']}\n\n{tags}\n")
     return out
 
 def main():
