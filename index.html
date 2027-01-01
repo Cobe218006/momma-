@@ -204,11 +204,15 @@ V.book=function(){
  '<label>City<input id="bk-city" autocomplete="address-level2"></label>'+
  '<label>Your area<select id="bk-mkt">'+MARKETS.map(function(m){return '<option>'+m+'</option>'}).join('')+'</select></label>'+
  '<label>Estimated due month<input id="bk-due" type="month"></label>'+
+ '<label>When would you like support to start?<select id="bk-start"><option value="">Choose one</option><option>Right away</option><option>Within a month</option><option>Just exploring</option></select></label>'+
+ '<label>Do you already have a doula?<select id="bk-has"><option value="">Choose one</option><option>No</option><option>Comparing options</option><option>Yes, already chosen</option></select></label>'+
+ '<label class="full">What support matters most?<select id="bk-sup"><option value="">Choose one</option><option>Mindset and emotional support</option><option>Birth preparation and advocacy</option><option>Partner and family support</option><option>Postpartum support</option></select></label>'+
+ '<label class="full">Referred by, if anyone (optional)<input id="bk-ref" maxlength="80" placeholder="A provider, a friend, a group"></label>'+
  '<label class="full">Investment range you are planning for birth support (optional)<select id="bk-inv-r">'+INVEST.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select></label>'+
  '<label class="full">Invite your partner or family (names, optional)<input id="bk-inv" placeholder="Marcus, Grandma Lorraine"></label>'+
  '<label class="full">What would make this birth feel right for you?<textarea id="bk-notes"></textarea></label>'+
  '<label class="full" style="flex-direction:row;gap:8px;align-items:flex-start;font-weight:500"><input id="bk-ok" type="checkbox" required style="width:auto;margin-top:4px">I agree to be contacted about this request.</label>'+
- '<div class="full row"><button class="btn" type="submit">Request consultation</button><span class="muted">Please leave medical details out of this form. Pricing and availability are set by Antoinnette.</span></div></form>'+doneCard('mom')+'</div>';
+ '<div class="full row"><button class="btn" type="submit">Request consultation</button><span class="muted">Antoinnette is a birth doula. She offers emotional, informational and physical support, not medical care. Please leave medical details out of this form. Pricing and availability are set by Antoinnette.</span></div></form>'+doneCard('mom')+'</div>';
 };
 var GCATS=['Expecting mothers','Families','Babies','Workshops and circles','Behind the scenes'];
 function arCard(kind){var a=S.ar,it=a.items.filter(function(i){return okUrl(i.url)&&(!kind||i.kind===kind)}).slice(0,kind?6:10);
@@ -217,9 +221,14 @@ var CST=[['new','Not called yet'],['called','Spoke with them'],['voicemail','Lef
 function clScore(l){var f=String(l.fitType||''),st=l.callStatus||'new';if(/withdraw/i.test(f)||st==='dnc')return null;if(st==='booked')return null;
  var inb=/client|consult|concierge|inquiry|request/i.test(f+' '+(l.source||'')),d=l.created?(Date.now()-new Date(l.created).getTime())/864e5:99,r=[];
  if(st==='called'||st==='voicemail'||st==='notnow'){var ca=l.callAt?(Date.now()-new Date(l.callAt).getTime())/864e5:99;if(ca<(st==='notnow'?30:2))return null}
+var nt=String(l.notes||''),g=function(k){var m=nt.match(new RegExp(k+': ([^|]+)'));return m?m[1].trim():''},due=g('Due'),has=g('Has doula'),stt=g('Start'),mo=null;
+ if(/^\d{4}-\d{2}$/.test(due)){var dd=new Date(due+'-15'),mm=(dd-Date.now())/2.63e9;mo=mm}
+ var up=0,dn=0;if(stt==='Right away'){up++;r.push('Wants to start right away')}else if(stt==='Just exploring')dn++;
+ if(has==='Yes, already chosen'){dn+=2;r.push('Already has a doula')}else if(has==='No'){up++;r.push('Still looking for a doula')}
+ if(mo!==null){if(mo>=-1&&mo<=5){up++;r.push('Due in about '+Math.max(0,Math.round(mo))+' month'+(Math.round(mo)===1?'':'s'))}else if(mo>9)dn++}
  if(inb)r.push('They reached out'+(d<=3?' in the last 3 days':''));if(l.prio==='A')r.push('Priority A');else if(l.prio==='B')r.push('Priority B');
  if(l.phone&&l.email)r.push('Phone and email on file');else if(!l.phone&&!l.email)r.push('No contact details');
- var t='cold';if((inb&&(d<=3||l.prio==='A'||l.prio==='B'))||l.prio==='A')t='hot';else if(inb||l.prio==='B'||l.prio==='C'||(l.phone&&l.email&&l.door==='partner'))t='warm';
+ var t='cold';if((inb&&(d<=3||l.prio==='A'||l.prio==='B'||up>=2))||l.prio==='A')t='hot';else if(inb||l.prio==='B'||l.prio==='C'||(l.phone&&l.email&&l.door==='partner'))t='warm';if(dn>=2&&t==='hot')t='warm';else if(dn>=2&&t==='warm')t='cold';
  if(!inb&&l.door==='mom')r.push('Did not ask to be contacted: confirm permission before calling');
  return {t:t,why:r.join(' \u00b7 ')||'Partner outreach',inb:inb,d:d}}
 function clFirst(l){return String(l.contact||l.business||'there').trim().split(/\s+/)[0]||'there'}
@@ -258,7 +267,7 @@ V.calls=function(){if(!S.admin)return sec('Call center','Sign in with edit acces
  '<div class="card sage"><h3>Today\u2019s call list</h3><p class="muted">Up to 10, hot first. People you reached in the last 2 days are left out.</p>'+(today.length?'<ol>'+today.map(function(x){return '<li>'+esc(x.l.contact||x.l.business||'Unnamed')+' \u00b7 '+({hot:'Hot',warm:'Warm'})[x.sc.t]+(x.l.phone?' \u00b7 '+esc(x.l.phone):'')+'</li>'}).join('')+'</ol><button class="btn" type="button" data-a="cltoday">Copy list</button> <span class="muted" id="cl-msg"></span>':'<p class="muted">No hot or warm leads with contact details yet.</p>')+'</div>'+
  '<div class="row" style="gap:8px;flex-wrap:wrap">'+[['','All'],['Person','Personal'],['Business','Business']].map(function(k){return '<button class="btn'+(kf===k[0]?' on':'')+'" type="button" data-a="clkind" data-v="'+k[0]+'">'+k[1]+'</button>'}).join('')+'</div><div class="row" style="gap:8px;flex-wrap:wrap">'+['hot','warm','cold'].map(function(t){return '<button class="btn'+(tb===t?' on':'')+'" type="button" data-a="cltab" data-v="'+t+'">'+t.charAt(0).toUpperCase()+t.slice(1)+' ('+c[t]+')</button>'}).join('')+'</div>'+
  '<div class="grid">'+(list.length?list.slice(0,30).map(function(x){return clCard(x.l,x.sc)}).join(''):'<div class="card"><p class="muted">No '+tb+' leads right now.</p></div>')+'</div>'+
- '<div class="notice warn">Hot: they reached out recently or are priority A. Warm: they reached out earlier or fit a priority. Cold: partner outreach and imports. Only contact people who asked to hear from you or businesses you are reaching for work. Honor any "do not contact" right away. Texting from a business number needs the person\u2019s opt-in. Do not add anyone to a Discord server without asking.</div>'};
+ (function(){var m={};S.leads.forEach(function(l){var x=String(l.notes||'').match(/Referred by: ([^|]+)/);if(x){var k=x[1].trim().slice(0,60);m[k]=(m[k]||0)+1}});var k=Object.keys(m).sort(function(a,b){return m[b]-m[a]}).slice(0,8);return '<div class="card"><h3>Who sends you clients</h3>'+(k.length?'<ul class="list">'+k.map(function(n){return '<li><span>'+esc(n)+'</span><b>'+m[n]+'</b></li>'}).join('')+'</ul><p class="muted">Thank the partners at the top. They are your strongest source.</p>':'<p class="muted">Appears once families name who referred them on the booking form.</p>')+'</div>'})()+'<div class="notice warn">Hot: they reached out recently or are priority A. Warm: they reached out earlier or fit a priority. Cold: partner outreach and imports. Only contact people who asked to hear from you or businesses you are reaching for work. Honor any "do not contact" right away. Texting from a business number needs the person\u2019s opt-in. Do not add anyone to a Discord server without asking.</div>'};
 V.gallery=function(){var ad=S.admin,g=S.gal.slice().sort(function(a,b){return String(b.created).localeCompare(String(a.created))});
  return sec('Video gallery','Moments with expecting mothers, families and babies. Every video is shown only with written permission from the people in it.')+
  (ad?'<div class="card sage"><h3>Add a video</h3><form class="form" data-f="gal"><label class="full">Video file (MP4, WebM or MOV, up to 32 MB)<input id="gl-file" type="file" accept="video/mp4,video/webm,video/quicktime"></label><label>Title<input id="gl-title" maxlength="80"></label><label>Group<select id="gl-cat">'+GCATS.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select></label>'+
@@ -894,7 +903,7 @@ Object.assign(A,{
 });
 Object.assign(F,{
  book:function(){var b=S.book,svc=SERVICES.filter(function(s){return s.id===b.svc})[0].n,p=[],note=$('#bk-notes').value.trim(),due=$('#bk-due').value,iv=$('#bk-inv').value.trim();
-  if(note)p.push(note);p.push('Service: '+svc);if(b.slot)p.push('Requested time: '+b.slot);if(due)p.push('Due: '+due);if(iv)p.push('Invited: '+iv);
+  if(note)p.push(note);p.push('Service: '+svc);if(b.slot)p.push('Requested time: '+b.slot);if(due)p.push('Due: '+due);var qs=[['Start',$('#bk-start').value],['Has doula',$('#bk-has').value],['Support',$('#bk-sup').value],['Referred by',$('#bk-ref').value.trim().replace(/\|/g,' ')]];qs.forEach(function(q){if(q[1])p.push(q[0]+': '+q[1])});if(iv)p.push('Invited: '+iv);
   submitLead({contact:$('#bk-name').value,category:'Expecting parent',phone:$('#bk-phone').value,email:$('#bk-mail').value,city:$('#bk-city').value,market:$('#bk-mkt').value,fitType:'Client – '+svc,notes:p.join(' | '),source:'Website – consultation request',door:'mom',prio:prioOf($('#bk-inv-r').value)},'mom')},
  partner:function(){submitLead({contact:$('#pt-name').value,business:$('#pt-biz').value,category:$('#pt-cat').value,phone:$('#pt-phone').value,email:$('#pt-mail').value,website:$('#pt-web').value,city:$('#pt-city').value,market:$('#pt-mkt').value,fitType:$('#pt-fit').value,notes:$('#pt-notes').value,source:'Website – partner inquiry',door:'partner',prio:'P'},'partner')},
  concierge:function(){submitLead({contact:$('#cc-name').value,category:'Expecting parent',phone:$('#cc-phone').value,email:$('#cc-mail').value,city:$('#cc-city').value,market:$('#cc-mkt').value,fitType:'Client \u2013 concierge inquiry',notes:'Requested a consultation through the AI concierge',source:'Website \u2013 AI concierge',door:'mom',prio:'U'},'concierge')},
