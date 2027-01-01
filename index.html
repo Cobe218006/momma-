@@ -136,8 +136,8 @@ var $=function(s){return document.querySelector(s)};
 var esc=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var fmtD=function(d){return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})};
 var QUOTE='When you trust yourself, you create the birth that’s right for you.';
-var GROUPS=[['Home',['home','doula']],['Services',['book','partner']],['Pregnancy',['journey','journal','learn','yoga','sim','baby','companion']],['Family',['rooms','circle','command']],['Growth',['trust','market','passport','growth','blog']],['Team',['leads','setup','roadmap']]];
-var NAV=[['home','Home'],['doula','Meet Your Doula'],['book','Services & Booking'],['partner','Partner With Us'],['rooms','Family Rooms'],['baby','Baby Voice Legacy'],['yoga','Yoga Studio'],['journey','My Journey'],['circle','Support Network'],['command','Birth Command Center'],['sim','Birth Simulator'],['journal','Wellness Journal'],['learn','Learning Studio'],['companion','AI Companion'],['trust','Reviews & Trust'],['growth','Growth Studio'],['blog','Research Journal'],['market','Lead Market'],['passport','Professional Passport'],['setup','Owner Setup'],['leads','Lead Bank'],['roadmap','Build Plan']];
+var GROUPS=[['Home',['home','doula']],['Services',['book','find','partner']],['Pregnancy',['journey','journal','learn','yoga','sim','baby','companion']],['Family',['rooms','circle','command']],['Growth',['trust','market','passport','growth','blog']],['Team',['leads','setup','roadmap']]];
+var NAV=[['home','Home'],['doula','Meet Your Doula'],['book','Services & Booking'],['partner','Partner With Us'],['rooms','Family Rooms'],['baby','Baby Voice Legacy'],['yoga','Yoga Studio'],['journey','My Journey'],['circle','Support Network'],['command','Birth Command Center'],['sim','Birth Simulator'],['journal','Wellness Journal'],['learn','Learning Studio'],['find','Find a Provider'],['companion','AI Companion'],['trust','Reviews & Trust'],['growth','Growth Studio'],['blog','Research Journal'],['market','Lead Market'],['passport','Professional Passport'],['setup','Owner Setup'],['leads','Lead Bank'],['roadmap','Build Plan']];
 var MS=['First trimester','Second trimester','Third trimester','Birth day','First weeks','First year'];
 var SERVICES=[
  {id:'coach',n:'Prenatal Mindset Coaching',d:'One-to-one sessions that build confidence, clarify what you want from birth, and prepare you and your partner to speak up for it.',f:['Mindset and confidence work','Birth preference planning','Partner included on request']},
@@ -514,6 +514,38 @@ V.learn=function(){
  '<div class="card"><h3>Articles</h3>'+(list.length?'<ul class="list">'+list.map(function(i){return '<li style="flex-direction:column;align-items:flex-start">'+(okUrl(i.url)?'<a href="'+esc(i.url)+'" target="_blank" rel="noopener"><b>'+esc(i.title)+'</b></a>':'<b>'+esc(i.title)+'</b>')+'<span class="muted">'+esc([i.journal,i.date].filter(Boolean).join(' \u00b7 '))+'</span></li>'}).join('')+'</ul><p class="muted">From the daily PubMed feed. Research papers are written for professionals, so bring questions to your provider.</p>':'<p class="muted">The daily research feed fills this list once the site is deployed from GitHub.</p>')+'<p><a href="#blog">Read the research journal</a></p></div>'+
  '<div class="card sand"><h3>Videos</h3><p class="muted">These open a YouTube search in a new tab. The videos have not been reviewed, so Antoinnette can add her own vetted picks later.</p><div class="chips"><a class="chip" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(L.topic+' pregnancy')+'">Search: '+esc(L.topic)+'</a><a class="chip" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent('what does a birth doula do')+'">What a doula does</a></div></div>';
 };
+var FSV=[['birth-doula','Birth doula'],['postpartum-doula','Postpartum doula'],['midwife','Midwife'],['birth-center','Birth center'],['homebirth','Home birth support'],['lactation','Lactation support'],['education','Childbirth education']];
+var FPROV=[
+ {n:'Momma Mindframe \u2013 Antoinnette Majors',t:['birth-doula','education'],d:'Prenatal mindset coaching, birth doula support, workshops and circles.',own:1},
+ {n:'Doulasophy Birth Doulas',t:['birth-doula','postpartum-doula'],ph:'(702) 625-1890'},
+ {n:'Marvelys Lopez, CPM / Sweet Beginnings Midwifery Care',t:['midwife','birth-doula'],ph:'(702) 349-2135'},
+ {n:'Serenity Birth Center',t:['birth-center','midwife'],ph:'(702) 269-6018'},
+ {n:'Birth Hope Las Vegas',t:['midwife','education'],ph:'(702) 595-0666'},
+ {n:'Vegas Family Doulas',t:['birth-doula','postpartum-doula','education'],ph:'(702) 907-6378'},
+ {n:'South West Birth Partners',t:['birth-doula','lactation','education'],ph:'(702) 245-9100'},
+ {n:'By Your Side Birth Work',t:['birth-doula','postpartum-doula'],ph:'(702) 205-0193'},
+ {n:'Sunfolk Midwifery',t:['midwife'],ph:'(702) 803-8536'},
+ {n:'The Joyful Birth',t:['homebirth','midwife','birth-doula'],ph:'(702) 286-5590'}];
+function fmatches(){var w=S.fm.svcs;if(!w.length)return [];return FPROV.map(function(p){var hit=p.t.filter(function(x){return w.indexOf(x)>=0});return {p:p,hit:hit}}).filter(function(m){return m.hit.length}).sort(function(a,b){return (b.p.own?1:0)-(a.p.own?1:0)||b.hit.length-a.hit.length})}
+function flabel(id){return FSV.filter(function(x){return x[0]===id})[0][1]}
+V.find=function(){
+ var inp=function(id,l,t){return '<label>'+l+'<input id="'+id+'"'+(t?' type="'+t+'"':'')+'></label>'},F1=S.fm,m=fmatches(),opt=function(a){return a.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')};
+ return sec('Find a birth professional','Tell us what you are looking for. You see options that fit, choose which ones to share your details with, and nothing is sent without your permission.')+
+ '<div class="card"><h3>1. What support are you looking for?</h3><div class="chips">'+FSV.map(function(x){return '<button class="chip" type="button" aria-pressed="'+(F1.svcs.indexOf(x[0])>=0)+'" data-a="fsvc" data-v="'+x[0]+'">'+esc(x[1])+'</button>'}).join('')+'</div></div>'+
+ '<div class="card sage"><h3>2. Options that fit</h3>'+(m.length?'<ul class="list">'+m.map(function(x){var p=x.p;return '<li style="flex-direction:column;align-items:flex-start;gap:4px"><label style="display:flex;gap:8px;align-items:flex-start;font-weight:700"><input type="checkbox" style="width:auto;margin-top:4px" data-a="fpick" data-v="'+esc(p.n)+'"'+(F1.picks[p.n]?' checked':'')+'><span>'+esc(p.n)+(p.own?' <span class="muted">(this platform)</span>':'')+'</span></label><span class="muted">Fits because it is listed for: '+esc(x.hit.map(flabel).join(', '))+'.'+(p.own?'':' Directory listing only: credentials, service area, language and availability are not confirmed.')+'</span>'+(p.ph?'<span class="muted">Public business phone: '+esc(p.ph)+'</span>':'')+'</li>'}).join('')+'</ul><p class="muted">Matches come from what each provider is listed for. There is no quality score and no medical recommendation. Confirm credentials yourself before you hire anyone.</p>':'<p class="muted">Choose a kind of support above to see options.</p>')+'</div>'+
+ '<div class="card"><h3>3. Your request</h3><form data-f="family">'+
+ inp('fm-name','First name')+'<label>Part of the Las Vegas Valley<select id="fm-area"><option>Not sure</option>'+opt(['Las Vegas','Henderson','North Las Vegas','Summerlin','Southwest valley','Other'])+'</select></label>'+
+ '<label>Where would you like to give birth?<select id="fm-set"><option>Not decided</option>'+opt(['Hospital','Birth center','Home'])+'</select></label>'+
+ '<label>Preferred language<select id="fm-lang"><option>English</option>'+opt(['Spanish','Other'])+'</select></label>'+
+ '<label>How should we contact you?<select id="fm-how"><option>Email</option>'+opt(['Phone call','Text message'])+'</select></label>'+
+ inp('fm-contact','Email or phone')+
+ '<label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="fm-c1" style="width:auto;margin-top:4px"><span>I agree that Momma Mindframe may contact me about this request. <b>Required.</b></span></label>'+
+ '<label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="fm-c2" style="width:auto;margin-top:4px"><span>I agree to share my name and contact details only with the providers I ticked above.</span></label>'+
+ '<p class="muted">We ask only for what is needed. Please do not include medical history. You can withdraw consent or ask for your request to be deleted at any time, using the form below.</p>'+
+ '<div class="row"><button class="btn" type="submit">Send my request</button></div><p class="muted" id="fm-msg"></p></form>'+doneCard('find')+'</div>'+
+ '<div class="card sand"><h3>Withdraw or delete</h3><form data-f="fwd">'+inp('fw-contact','Email or phone you used')+'<div class="row"><button class="btn" type="submit">Withdraw my request</button></div><p class="muted" id="fw-msg"></p></form>'+doneCard('fwd')+'</div>'+
+ '<div class="card"><h3>For providers</h3><p>Doulas, midwives, birth centers and lactation consultants can be listed through the <a href="#market">open market</a>. The plan is a monthly listing plus an optional fee for introductions a family has approved. Fees are not set yet, and any referral fee needs a legal review first.</p></div>';
+};
 V.roadmap=function(){
  var ph=[['Prototype (this build)','Brand palette, all six experiences, five signature features, booking flow, permissions demo, scripted companion, lead intake through two doors, team-only lead bank with CSV in and out, reviews and trust section, growth studio, research journal with cited drafts',1],['Phase 1 build','Accounts and circle invites, Zoom link per booking, real audio recording and storage for Baby Voice Legacy, live AI companion with guardrails, yoga library hosting, public lead forms posting to a production endpoint',0],['Phase 2 growth layer','Facebook and Instagram lead capture, AI sales concierge with consultation booking, AI video advertising studio, SEO/AEO/GEO blog and research journal, SHA-256 verifiable business identity, HoneyBook CRM connection, custom domain and professional email',0]];
  return sec('Build plan','Decisions made, what is built, and what we need from Antoinnette.')+
@@ -598,7 +630,7 @@ var F={
 document.addEventListener('submit',function(e){var f=e.target.dataset.f;if(!f)return;e.preventDefault();F[f]&&F[f]()});
 /* ===== lead engine ===== */
 var DB=null,DL=null;
-S.admin=false;S.gr={utmBase:'',utmSrc:'instagram',utmCamp:'',chat:[{r:'ai',t:'Welcome. I can tell you about Antoinnette\u2019s services and help you request a consultation. What would you like to know?'}],ad:'',adAud:'',adAng:'',idName:'',idOwner:'',idDom:'',idLic:'',hash:''};S.leads=[];S.lstate='idle';S.lf={q:'',door:'',cat:'',mkt:'',prio:''};S.trust={gbp:'',maps:''};S.reviews=[];S.done=null;S.rmArm=null;S.mkf='all';S.ln={topic:'Birth preparation',out:'',busy:false};S.rs={items:[],generatedAt:null,sha256:''};S.pfc='Las Vegas NV';S.prof={};S.ai=null;S.vault=loadVault();S.vres=null;S.market=[];S.mj=[];S.pass={err:'',out:null};
+S.admin=false;S.gr={utmBase:'',utmSrc:'instagram',utmCamp:'',chat:[{r:'ai',t:'Welcome. I can tell you about Antoinnette\u2019s services and help you request a consultation. What would you like to know?'}],ad:'',adAud:'',adAng:'',idName:'',idOwner:'',idDom:'',idLic:'',hash:''};S.leads=[];S.lstate='idle';S.lf={q:'',door:'',cat:'',mkt:'',prio:''};S.trust={gbp:'',maps:''};S.reviews=[];S.done=null;S.rmArm=null;S.mkf='all';S.fm={svcs:[],picks:{}};S.ln={topic:'Birth preparation',out:'',busy:false};S.rs={items:[],generatedAt:null,sha256:''};S.pfc='Las Vegas NV';S.prof={};S.ai=null;S.vault=loadVault();S.vres=null;S.market=[];S.mj=[];S.pass={err:'',out:null};
 var COLS=['Contact Name','Business','Category','Phone','Email','Website','City','Market','Fit Type','Why It Fits / Notes','Source'];
 var KEYS=['contact','business','category','phone','email','website','city','market','fitType','notes','source'];
 var MARKETS=['Las Vegas','Phoenix AZ','Utah','California','Online','Other'];
@@ -700,6 +732,8 @@ Object.assign(A,{
  lnrun:function(){if(!S.ai)return msg('ln-msg','Turn on live AI on the AI Companion page first.');if(S.ln.busy)return;S.ln.busy=true;render();
   var pr=GUARD+'\n\nWrite a short learning plan for an expecting parent on the topic: '+S.ln.topic+'. Give five numbered steps in plain language, then three questions to ask their care provider. Do not quote statistics or name studies. Under 220 words, plain text.';
   S.ai(pr).then(function(x){S.ln.out=(x&&x.text)||'';S.ln.busy=false;render()},function(){S.ln.busy=false;S.ln.out='';render();msg('ln-msg','The plan could not be built right now.')})},
+ fsvc:function(b){var a=S.fm.svcs,i=a.indexOf(b.dataset.v);if(i>=0)a.splice(i,1);else a.push(b.dataset.v);render()},
+ fpick:function(b){if(b.checked)S.fm.picks[b.dataset.v]=1;else delete S.fm.picks[b.dataset.v]},
  mkf:function(b){S.mkf=b.dataset.v;render()},
  ppdl:function(b){var o=S.pass.out;if(!o)return;var isKey=b.dataset.v==='key',isPack=b.dataset.v==='pack';var name=(isKey?'private-key-':isPack?'proof-pack-':'profile-')+o.id.slice(-8)+'.json';
   if(DL){DL.save({filename:name,data:isKey?o.key:isPack?o.pack:o.bundle}).then(function(){msg('pp-msg','Saved.')},function(e){if(e&&e.code==='declined')return;msg('pp-msg','This view cannot save files. Copy the text below instead.')})}else msg('pp-msg','This view cannot save files. Copy the text below instead.')},
@@ -729,6 +763,14 @@ Object.assign(F,{
  seal:function(){var ref=$('#vr').value.trim(),sm=$('#vs').value.trim();if(!ref||!sm)return msg('vmsg','Enter a reference and a summary.');addRec($('#vt').value,ref,sm).then(function(){S.vres=null;keepForm(render)})},
  setup:function(){var n=Object.assign({},S.prof),bad='';PF.forEach(function(f){var v=($('#su-'+f[0])||{value:''}).value.trim();if(f[2]==='url'&&v&&!okUrl(v))bad=f[1]+' must start with https://';n[f[0]]=v});
   if(bad)return msg('su-msg',bad);n.bio=$('#su-bio').value.trim();n.creds=$('#su-creds').value.trim();saveProf(n,'su-msg','Saved. The app now uses these details.')},
+ family:function(){if(!$('#fm-c1').checked)return msg('fm-msg','Please tick the first box so we are allowed to contact you.');var c=$('#fm-contact').value.trim();if(!c)return msg('fm-msg','Please add an email or phone number.');
+  var share=$('#fm-c2').checked,pk=Object.keys(S.fm.picks);if(share&&!pk.length)return msg('fm-msg','Tick at least one provider to share with, or untick the sharing box.');
+  var at=new Date().toISOString(),em=/@/.test(c);
+  submitLead({contact:$('#fm-name').value,category:'Expecting mother \u2013 family inquiry',phone:em?'':c,email:em?c:'',city:$('#fm-area').value,market:'Las Vegas',fitType:'Family inquiry',
+   notes:'Wants: '+(S.fm.svcs.map(flabel).join(', ')||'not chosen')+'. Setting: '+$('#fm-set').value+'. Language: '+$('#fm-lang').value+'. Contact by: '+$('#fm-how').value+'. CONSENT '+at+' \u2013 contact by Momma Mindframe: yes. Share with providers: '+(share?'yes, only '+pk.join('; '):'no')+'.',
+   source:'Website \u2013 family inquiry',door:'mom',prio:'U'},'find')},
+ fwd:function(){var c=$('#fw-contact').value.trim();if(!c)return msg('fw-msg','Please add the email or phone you used.');
+  submitLead({contact:'Withdrawal request',category:'Expecting mother \u2013 family inquiry',phone:/@/.test(c)?'':c,email:/@/.test(c)?c:'',city:'',market:'Las Vegas',fitType:'Withdraw consent and delete',notes:'Requested '+new Date().toISOString()+'. Stop contact, stop sharing, delete this family\u2019s records.',source:'Website \u2013 withdrawal',door:'mom',prio:'A'},'fwd')},
  market:function(){submitLead({contact:$('#mk-name').value,category:$('#mk-kind').value,phone:$('#mk-phone').value,email:$('#mk-mail').value,city:$('#mk-city').value,market:$('#mk-mkt').value,fitType:'Open market listing',notes:$('#mk-note').value,source:'Website \u2013 open market',door:'partner',prio:'U'},'market')},
  passport:function(){var p=S.pass,v=function(i){return ($('#'+i)||{value:''}).value.trim()};
   if(!(window.crypto&&crypto.subtle)){p.err='This browser cannot create signing keys.';return render()}
