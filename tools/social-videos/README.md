@@ -1,0 +1,25 @@
+# Social video maker
+
+Makes short vertical videos (1080 x 1920) about Antoinnette's services and the app's features, plus a caption file and a posting calendar. It uses only free tools: Python, Pillow and ffmpeg. There is no AI service, no account to pay for, and no lead data in any video.
+
+## Get the videos
+1. Open the repo on GitHub, then **Actions**, then **Make social videos**, then **Run workflow**.
+2. It also runs by itself every Monday.
+3. When it finishes, open the run and download the **social-videos** file at the bottom. Unzip it.
+4. You get, for each topic: `name.mp4` (about 19 seconds), `name.txt` (caption and hashtags), and one `posting-queue.csv` that suggests a day and platform for every video.
+
+## Change what the videos say
+Edit `topics.json`. Each post has a title, up to four points, a caption and hashtags. Keep it true and non-medical. No discounts, no prices, no reviews or outcome promises, and nothing about any one client. Run the workflow again.
+
+To make one or two videos on your own computer: `pip install pillow`, install ffmpeg, then `python3 tools/social-videos/make_videos.py ai-companion`.
+
+## Posting
+The videos are made for you, and you post them. Free ways to do that:
+- **Meta Business Suite** schedules Facebook and Instagram Reels at no cost.
+- **TikTok** and **YouTube Studio** both let you schedule uploads for free.
+Posting on its own through each platform's API needs a developer app and, for some, a review. That is not set up here.
+
+## Good to know
+- Only organic posts. Meta limits health-related ad targeting, so check its current rules before you pay for ads.
+- Videos are silent. Add music inside each platform's own editor, which carries the right licence.
+- The original logo from `assets/logo.png` is used. The colors are teal, sand, brown and sage.

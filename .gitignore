@@ -5,3 +5,4 @@ node_modules/
 leads-batch-*.csv
 leads-seed*
 *.lead.csv
+tools/social-videos/out/
