@@ -1,0 +1,11 @@
+name = "momma-calling"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+# Your own website address where the app is hosted, with no trailing slash.
+ALLOWED_ORIGIN = "https://YOUR-SITE-ADDRESS"
+# This Worker's own address after you deploy it, with no trailing slash.
+PUBLIC_URL = "https://momma-calling.YOUR-ACCOUNT.workers.dev"
+# A phone number you own in Twilio, or one you have verified there, in +1XXXXXXXXXX form.
+CALLER_ID = "+1XXXXXXXXXX"
