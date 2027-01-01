@@ -107,6 +107,9 @@ def slide(path, bg, fg, kicker, text, big, cfg, logo, pic, index, total):
         if val:
             t = label + ": " + val
             d.text((80, y), t, font=fit(d, t, SANS, 38, W - 160), fill=bfg); y += 52
+    soc = "  ".join(f"{n}: {c[k]}" for k, n in (("instagram", "IG"), ("facebook", "FB"), ("linkedin", "LinkedIn")) if c.get(k))
+    if soc:
+        d.text((80, y), soc, font=fit(d, soc, SANS, 36, W - 160), fill=bfg)
     d.text((80, H - 58), cfg["disclaimer"], font=SANS(28), fill=bfg)
     im.save(path)
 
@@ -139,7 +142,7 @@ def build(post, cfg, logo, pool, start, tmp):
             "-c:a", "aac", "-shortest", "-movflags", "+faststart", out]
     subprocess.run(cmd, check=True)
     c = cfg.get("contact", {})
-    reach = " | ".join(x for x in (c.get("phone"), c.get("email"), c.get("link")) if x)
+    reach = " | ".join(x for x in (c.get("phone"), c.get("email"), c.get("link"), c.get("instagram"), c.get("facebook"), c.get("linkedin")) if x)
     tags = " ".join("#" + t for t in post["tags"])
     with open(os.path.join(OUT, post["id"] + ".txt"), "w", encoding="utf-8") as fh:
         fh.write(f"{post['caption']}\n\n{cfg['cta']}\n{reach}\n{cfg['disclaimer']}\n\n{tags}\n")

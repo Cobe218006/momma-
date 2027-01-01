@@ -1,0 +1,41 @@
+{
+  "modules": [
+    {"id": "m1", "title": "Welcome and scope", "lessons": ["What a doula does, and what a doula never does", "Non-medical boundaries: no diagnosis, no medical advice", "What to say when a client describes an urgent symptom: call the care provider or 911", "Honest marketing: no guarantees, no made-up reviews or credentials"]},
+    {"id": "m2", "title": "Meeting a family", "lessons": ["Open, ask, listen: the call card", "Discovery questions that let parents talk", "Acknowledge, bridge, ask: handling objections kindly", "Booking the consultation and confirming consent to be contacted"]},
+    {"id": "m3", "title": "Prenatal mindset coaching", "lessons": ["Helping a parent say what they want from birth", "Building confidence and calm before the day", "Writing a short, flexible birth preferences page", "Including partners and family"]},
+    {"id": "m4", "title": "Birth and postpartum support basics", "lessons": ["Comfort, presence and communication at birth", "Supporting partners in the room", "The first days and weeks at home", "Knowing when to hand a question back to the care team"]},
+    {"id": "m5", "title": "Privacy and consent", "lessons": ["Pregnancy details are health information: keep them private", "Only contact people who asked to be contacted", "Tell people before you record a call or use AI notes, and wait for a yes", "No photos or stories about a client without written permission"]},
+    {"id": "m6", "title": "Running your practice in the app", "lessons": ["Call Hub: call list, call card and role play", "Lead Bank, booking and follow-up", "Role play on real leads until you score 4 of 5 three times", "Invoices and the Capital Exchange ledger"]}
+  ],
+  "todoist": [
+    {"section": "Before day 1 (Antoinnette)", "tasks": [
+      ["Send the welcome email and the Academy link", "Use the Careers page link. Confirm the person asked to hear from you.", 3, "today"],
+      ["Have the contractor agreement reviewed by an attorney", "Covers the doula share, the team lead override, and how payment is made. Put it in writing.", 4, "in 3 days"],
+      ["Collect a W-9 and confirm the business license", "Ask your accountant what applies. Medicaid billing needs a Nevada business license, an NPI and certification.", 2, "in 5 days"],
+      ["Share the intake and consent forms", "Clients must agree before any call is recorded or AI notes are used.", 3, "in 5 days"]]},
+    {"section": "Week 1: Welcome and first calls", "tasks": [
+      ["Academy module 1: Welcome and scope", "Read the lessons and tick them in the Academy page.", 4, "in 7 days"],
+      ["Academy module 2: Meeting a family", "Read the call card in the Call Hub.", 4, "in 8 days"],
+      ["Role play on the practice parent", "Aim for a score of 4 of 5.", 3, "in 9 days"],
+      ["Listen in on one consultation call with Antoinnette", "Take notes on the acknowledge, bridge, ask pattern.", 3, "in 10 days"]]},
+    {"section": "Week 2: Coaching and support skills", "tasks": [
+      ["Academy module 3: Prenatal mindset coaching", "", 4, "in 14 days"],
+      ["Academy module 4: Birth and postpartum support basics", "", 4, "in 15 days"],
+      ["Role play on three real leads", "Score 4 of 5 on each before your first solo consult.", 4, "in 17 days"],
+      ["Attend a workshop or circle", "Watch how Antoinnette welcomes families.", 2, "in 18 days"]]},
+    {"section": "Week 3: Privacy and practice", "tasks": [
+      ["Academy module 5: Privacy and consent", "", 4, "in 21 days"],
+      ["Academy module 6: Running your practice in the app", "", 4, "in 22 days"],
+      ["Make your first consultation call with Antoinnette listening", "Use the call card. Review the call together after.", 4, "in 24 days"],
+      ["Antoinnette reviews progress and issues the Academy certificate of completion", "This certificate shows Academy training only. It is not a doula certification.", 3, "in 26 days"]]},
+    {"section": "Weeks 4 to 6: Certification plan", "tasks": [
+      ["Choose an outside doula training program", "If you want to serve Nevada Medicaid clients, check the Nevada Certification Board list of approved programs first.", 4, "in 28 days"],
+      ["Book the workshop, childbirth education and lactation classes", "Requirements differ by program. Confirm current fees with the program.", 3, "in 32 days"],
+      ["Start a log of the births and families you support", "Most programs ask for supported births and client feedback.", 2, "in 35 days"],
+      ["Apply to the Nevada Certification Board when eligible", "Only if you plan to enroll as a Nevada Medicaid doula.", 2, "in 42 days"]]},
+    {"section": "Every week", "tasks": [
+      ["15-minute check-in with Antoinnette", "Wins, questions, families you are supporting, anything that needs a hand-off.", 3, "every week"],
+      ["Update lead notes and follow-ups in the app", "Keep notes short and free of medical detail.", 2, "every weekday"],
+      ["Log each completed client project for commission tracking", "Write the doula name and project in the invoice note.", 3, "every friday"]]}
+  ]
+}

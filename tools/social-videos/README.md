@@ -36,3 +36,6 @@ Posting on its own through each platform's API needs a developer app and, for so
 - Only organic posts. Meta limits health-related ad targeting, so check its current rules before you pay for ads.
 - Videos are silent. Add music inside each platform's own editor, which carries the right licence.
 - The original logo from `assets/logo.png` is used. The colors are teal, sand, brown and sage.
+
+## Follow-up channels
+Under `contact` in `topics.json` you can also fill in `instagram`, `facebook` and `linkedin` (handles or short links). They show on the bottom band of every slide and in each caption file. Leave a field empty to hide it.
