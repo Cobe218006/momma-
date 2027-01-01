@@ -39,3 +39,15 @@ Posting on its own through each platform's API needs a developer app and, for so
 
 ## Follow-up channels
 Under `contact` in `topics.json` you can also fill in `instagram`, `facebook` and `linkedin` (handles or short links). They show on the bottom band of every slide and in each caption file. Leave a field empty to hide it.
+
+## Mac, step by step (Intel or Apple silicon)
+1. Download this folder. Open `tools/social-videos`.
+2. Right-click `install-mac.command`, choose **Open**, then **Open** again. (A plain double-click may show a security warning.)
+3. It prints your chip and macOS version, checks for Python 3.8 or newer, and installs two small packages into a private `.venv` folder. It does not use Homebrew and changes nothing else. Delete `.venv` to undo.
+4. When it finishes, the `out` folder opens with videos, captions, `posting-queue.csv` and `status.json`.
+
+If Python is missing it tells you to run `xcode-select --install` (free, from Apple) or install Python from python.org.
+Tested: the script ran end to end on Linux. Not yet run on a Mac. If it fails, send me the Terminal text.
+
+## Approving videos
+Every video is a draft. Open the app, Team, Video Queue, review it, press Approve, post it yourself, then press Mark as posted.

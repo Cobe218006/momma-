@@ -9,6 +9,18 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.environ.get("OUT_DIR", os.path.join(HERE, "out"))
+def find_ffmpeg():
+    """Use ffmpeg from the PATH, else the copy bundled with the imageio-ffmpeg package."""
+    p = shutil.which("ffmpeg")
+    if p:
+        return p
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return None
+
+FFMPEG = find_ffmpeg()
 W, H = 1080, 1920
 TEAL, SAND, BROWN, SAGE, WHITE = (0x34, 0x5D, 0x65), (0xD6, 0xBC, 0xAF), (0x53, 0x36, 0x2B), (0x9D, 0xB4, 0xB6), (255, 255, 255)
 SECONDS, FADE = 3.6, 0.5
@@ -128,7 +140,7 @@ def build(post, cfg, logo, pool, start, tmp):
         slide(p, bg, fg, k, t, big, cfg, logo, pic, i, total)
         frames.append(p)
     out = os.path.join(OUT, post["id"] + ".mp4")
-    cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+    cmd = [FFMPEG, "-y", "-loglevel", "error"]
     for f in frames:
         cmd += ["-loop", "1", "-t", str(SECONDS), "-i", f]
     cmd += ["-f", "lavfi", "-t", str(SECONDS * total), "-i", "anullsrc=r=44100:cl=stereo"]
@@ -163,15 +175,35 @@ def main():
     rows, start = [], datetime.date.today() + datetime.timedelta(days=1)
     plats = ["Instagram Reels", "TikTok", "YouTube Shorts", "Facebook Reels"]
     posts = [p for p in cfg["posts"] if not only or p["id"] in only]
+    made, errors = [], []
+    if not FFMPEG:
+        print("ERROR: ffmpeg was not found. Install ffmpeg, or run: pip install imageio-ffmpeg")
+        errors.append({"id": "(all)", "error": "ffmpeg not found"})
+        posts = []
     for n, post in enumerate(posts):
-        f = build(post, cfg, logo, pool, n * 3, tmp)
+        try:
+            f = build(post, cfg, logo, pool, n * 3, tmp)
+        except Exception as e:  # keep going, report at the end
+            print("FAILED", post["id"], e)
+            errors.append({"id": post["id"], "error": str(e)[:300]})
+            continue
         day = start + datetime.timedelta(days=n)
         for pl in plats:
             rows.append([day.isoformat(), pl, os.path.basename(f), post["title"]])
+        made.append({"id": post["id"], "file": os.path.basename(f), "title": post["title"]})
         print("made", os.path.basename(f))
     with open(os.path.join(OUT, "posting-queue.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh); w.writerow(["Suggested date", "Platform", "Video file", "Topic"]); w.writerows(rows)
     shutil.rmtree(tmp, ignore_errors=True)
+    # status.json says what really happened. Every video starts as "needs approval".
+    status = {"generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+              "made": len(made), "failed": len(errors), "videos": made, "errors": errors,
+              "approval": "Nothing here is approved or posted. Antoinnette reviews every video first."}
+    with open(os.path.join(OUT, "status.json"), "w", encoding="utf-8") as fh:
+        json.dump(status, fh, indent=2)
+    print(f"Done: {len(made)} made, {len(errors)} failed. Output: {OUT}")
+    if errors:
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()

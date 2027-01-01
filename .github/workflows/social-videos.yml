@@ -17,7 +17,16 @@ jobs:
           python3 -m pip install --quiet pillow
       - name: Make videos
         run: python3 tools/social-videos/make_videos.py
+      - name: Show the result in the run summary
+        if: always()
+        run: |
+          if [ -f tools/social-videos/out/status.json ]; then
+            { echo "### Social video run"; echo '```json'; cat tools/social-videos/out/status.json; echo '```'; echo "Videos are drafts. Antoinnette approves each one before posting."; } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### Social video run: no status file was written. Check the log above for the error." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Keep the files
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: social-videos
